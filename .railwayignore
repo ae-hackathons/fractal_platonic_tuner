@@ -1,0 +1,8 @@
+.venv
+data
+radio/shots
+__pycache__
+*.npy
+registers.npz
+registers_eegmat.npz
+*.log

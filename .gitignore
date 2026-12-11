@@ -1,0 +1,6 @@
+.venv/
+data/
+__pycache__/
+*.log
+radio/shots/
+.DS_Store

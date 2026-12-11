@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>State radio</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #fffdf8; --field: #ebe7dd; --text: #1d1b16; --muted: #625d53;
+    --border: #d6d0c2; --accent: #b93a0a; --on-accent: #ffffff; --tick: #8d877a;
+    --control: 40px; --radius: 8px; --panel-radius: 12px;
+    --small: 13px/18px system-ui, -apple-system, "Segoe UI", sans-serif;
+    --body: 15px/22px system-ui, -apple-system, "Segoe UI", sans-serif;
+    --reading: 16px/25px system-ui, -apple-system, "Segoe UI", sans-serif;
+    --title: 600 22px/28px system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151412; --surface: #1e1c19; --field: #2a2723; --text: #ece8df; --muted: #aaa497;
+      --border: #3b3730; --accent: #f08a4b; --on-accent: #1b0d04; --tick: #7d776b;
+    }
+  }
+  @media (pointer: coarse) { :root { --control: 48px; } }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--text); font: var(--body); }
+  .page { max-width: 1120px; margin: 0 auto; padding: 24px 24px 0; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .radio { position: sticky; top: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--panel-radius); padding: 20px; }
+  h1 { font: 600 15px/22px system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 0 16px; color: var(--muted); }
+  .bands { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 20px; background: var(--field); border-radius: var(--radius); }
+  .seg { min-height: calc(var(--control) - 4px); padding: 0 8px; font: var(--body); color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+  .seg:hover { color: var(--text); }
+  .seg:active { background: var(--border); }
+  .seg[aria-pressed="true"] { background: var(--surface); border-color: var(--border); color: var(--text); font-weight: 600; }
+  .readout { min-height: 96px; }
+  .readout.real { min-height: 176px; }
+  .real-row { margin-top: 12px; display: grid; gap: 8px; }
+  .real-row .btn { width: 100%; }
+  .real-row[hidden] { display: none; }
+  .bands.kinds { grid-template-columns: 1fr 1fr 1.5fr; margin: 0; }
+  .readout-title { font: var(--title); margin: 0; text-wrap: balance; }
+  .readout-sub { margin: 6px 0 0; color: var(--muted); font: var(--small); }
+  .readout-sub strong { color: var(--text); font-weight: 600; }
+
+  .band { position: relative; height: 64px; margin-top: 8px; background: var(--field); border: 1px solid var(--border); border-radius: var(--radius); cursor: ew-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .band:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tick { position: absolute; bottom: 10px; width: 1px; background: var(--tick); transform: translateX(-0.5px); }
+  .tick.major { height: 22px; width: 2px; transform: translateX(-1px); }
+  .tick.minor { height: 10px; opacity: 0.7; }
+  .needle { position: absolute; top: 5px; bottom: 5px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+  .band.off .needle { background: var(--tick); }
+  .band-ends { display: flex; justify-content: space-between; margin-top: 6px; color: var(--muted); font: var(--small); }
+
+  .presets { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
+  .preset { width: 100%; min-height: var(--control); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; text-align: left;
+    font: var(--body); color: var(--text); background: transparent; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer; }
+  .preset:hover { background: var(--field); }
+  .preset:active { background: var(--border); }
+  .preset[aria-pressed="true"] { background: var(--field); border-color: var(--text); font-weight: 600; }
+  .preset .short { display: none; }
+  .preset .mix { color: var(--muted); font: var(--small); font-variant-numeric: tabular-nums; font-weight: 400; white-space: nowrap; }
+  .preset[aria-pressed="true"] .mix { color: var(--text); }
+
+  .switches { margin: 16px 0 0; padding: 16px 0 0; display: grid; gap: 4px; }
+  .switch { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; min-height: var(--control); padding: 9px 0; cursor: pointer; }
+  .switch input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
+  .switch small { display: block; color: var(--muted); font: var(--small); margin-top: 2px; }
+  .switch.disabled { cursor: default; color: var(--muted); }
+
+  .chat { min-width: 0; display: flex; flex-direction: column; min-height: calc(100vh - 24px); min-height: calc(100dvh - 24px); }
+  .log { flex: 1; display: flex; flex-direction: column; gap: 24px; padding-bottom: 24px; }
+  .empty { margin: 8vh 0 0; max-width: 520px; }
+  .empty h2 { font: var(--title); margin: 0 0 8px; text-wrap: balance; }
+  .empty p { margin: 0 0 20px; color: var(--muted); }
+  .starters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { min-height: var(--control); padding: 0 16px; font: var(--body); font-weight: 500; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
+  .btn:hover { border-color: var(--text); }
+  .btn:active { background: var(--field); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.primary:active { filter: brightness(0.92); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+
+  .msg-user { align-self: flex-end; max-width: 80%; background: var(--field); border-radius: var(--panel-radius); padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: var(--reading); }
+  .reply { max-width: 680px; min-width: 0; }
+  .caption { margin: 0 0 6px; color: var(--muted); font: var(--small); }
+  .caption strong { color: var(--text); font-weight: 600; }
+  .answer { font: var(--reading); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .answer:empty { display: none; }
+  .note { margin: 8px 0 0; color: var(--muted); font: var(--small); }
+  details.think { margin: 0 0 10px; }
+  details.think summary { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; font: var(--small); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; list-style: none; }
+  details.think summary::-webkit-details-marker { display: none; }
+  details.think summary:hover { color: var(--text); border-color: var(--text); }
+  details.think[open] summary { color: var(--text); }
+  .think-text { margin: 8px 0 0; padding: 12px 14px; background: var(--field); border-radius: var(--radius); color: var(--muted); font: var(--small); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .again { margin-top: 12px; }
+
+  .composer { position: sticky; bottom: 0; background: var(--bg); padding: 12px 0 max(16px, env(safe-area-inset-bottom)); }
+  .composer form { display: flex; gap: 8px; align-items: flex-end; }
+  .composer textarea { flex: 1; min-width: 0; min-height: var(--control); max-height: 180px; resize: none; padding: 9px 12px; font: var(--reading); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .composer .btn { min-width: 76px; }
+  .composer-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px; min-height: 32px; }
+  .status { color: var(--muted); font: var(--small); margin: 0; }
+  .status.error { color: var(--text); font-weight: 600; }
+  .link { background: none; border: 0; padding: 6px 0; min-height: 32px; font: var(--small); color: var(--muted); text-decoration: underline; cursor: pointer; }
+  .link:hover { color: var(--text); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 860px) {
+    .page { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px 16px 0; }
+    .radio { position: static; padding: 16px; }
+    .readout { min-height: 84px; }
+    .readout.real { min-height: 150px; }
+    .presets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .preset { min-height: 56px; padding: 6px 4px; flex-direction: column; justify-content: center; gap: 0; text-align: center; background: var(--field); }
+    .preset .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .preset .short { display: block; }
+    .preset .mix:empty { display: none; }
+    .chat { min-height: 60vh; }
+    .empty { margin-top: 8px; }
+    .msg-user { max-width: 90%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="radio" aria-label="State radio">
+    <h1>State radio</h1>
+    <div class="bands" role="group" aria-label="Band">
+      <button class="seg" type="button" id="band-named" aria-pressed="true">Named states</button>
+      <button class="seg" type="button" id="band-real" aria-pressed="false">Real brain recordings</button>
+    </div>
+    <div class="readout" id="readout" aria-live="polite">
+      <p class="readout-title" id="title">Tuning</p>
+      <p class="readout-sub" id="sub"></p>
+    </div>
+    <div class="band" id="band" role="slider" tabindex="0" aria-label="Emotional state dial" aria-valuemin="0">
+      <div class="needle" id="needle"></div>
+    </div>
+    <div class="band-ends"><span id="end-left"></span><span id="end-right"></span></div>
+    <div class="real-row" id="real-row" hidden>
+      <div class="bands kinds" role="group" aria-label="Recording">
+        <button class="seg" type="button" data-kind="rest" aria-pressed="true">Rest</button>
+        <button class="seg" type="button" data-kind="arithmetic" aria-pressed="false">Arithmetic</button>
+        <button class="seg" type="button" data-kind="shuffled" aria-pressed="false">Shuffled control</button>
+      </div>
+      <button class="btn" type="button" id="next">Play the next 8 seconds</button>
+    </div>
+    <ul class="presets" id="presets"></ul>
+    <div class="switches">
+      <label class="switch"><input type="checkbox" id="signal" checked>
+        <span>Send the state to the model<small>Off gives you the plain model, for comparison.</small></span></label>
+      <label class="switch" id="instr-label"><input type="checkbox" id="instructions" checked>
+        <span>Tell the model to adapt to it<small id="instr-help">Off leaves only the state, with no instruction about what to do with it.</small></span></label>
+    </div>
+  </aside>
+
+  <main class="chat">
+    <div class="log" id="log"></div>
+    <div class="composer">
+      <form id="form">
+        <label class="sr" for="input">Your message</label>
+        <textarea id="input" rows="1" placeholder="Say something to the model" autocomplete="off"></textarea>
+        <button class="btn primary" id="send" type="submit">Send</button>
+      </form>
+      <div class="composer-row">
+        <p class="status" id="status" role="status"></p>
+        <button class="link" id="clear" type="button" hidden>Start a new chat</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const INSET = 22;               // px from each end of the band to the first and last station
+const STARTERS = ["Explain how backpropagation works.", "I have an exam tomorrow and I haven't started.", "Can you help me plan my week?"];
+let stations = [], pos = 0, reads = "", msgs = [], busy = false, controller = null, readSeq = 0;
+let band = "named", info = null;
+const bands = { named: { stations: [], pos: 0 }, real: { stations: [], pos: 0, people: [], kind: "rest", index: {} } };
+const KINDS = { rest: "rest", arithmetic: "arithmetic", shuffled: "shuffled control" };
+const isReal = () => band === "real";
+const person = () => bands.real.people[Math.round(pos)];
+const slot = () => person() + "/" + bands.real.kind;   // each recording remembers which window it is on
+const source = () => isReal() ? { band, person: person(), kind: bands.real.kind, index: bands.real.index[slot()] || 0 } : { band, position: pos };
+
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const rich = (s) => esc(s).replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>").replace(/^#{1,6}\s+(.*)$/gm, "<strong>$1</strong>").replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,!?)]|$)/gm, "$1$2");
+const words = (s) => (s.trim() ? s.trim().split(/\s+/).length : 0);
+const weight = (i) => Math.max(0, 1 - Math.abs(pos - i));
+const onStation = () => Math.abs(pos - Math.round(pos)) < 0.005;
+
+function mixText() {
+  if (isReal()) return `Real EEG, ${stations[Math.round(pos)].name.toLowerCase()}, ${KINDS[bands.real.kind]}` + (info ? `, window ${info.index + 1}` : "");
+  if (onStation()) return stations[Math.round(pos)].name;
+  const i = Math.floor(pos), t = Math.round((pos - i) * 100);
+  return `${100 - t}% ${stations[i].short}, ${t}% ${stations[i + 1].short}`;
+}
+
+function renderRadio() {
+  const on = $("signal").checked, band = $("band"), n = stations.length;
+  const x = INSET + (pos / (n - 1)) * (band.clientWidth - 2 * INSET);
+  $("needle").style.left = x + "px";
+  band.classList.toggle("off", !on);
+  band.setAttribute("aria-valuemax", n - 1);
+  band.setAttribute("aria-valuenow", pos.toFixed(2));
+  const title = !on ? "State off" : isReal() ? `${stations[Math.round(pos)].name}, ${KINDS[bands.real.kind]}` : onStation() ? stations[Math.round(pos)].name
+    : `Between ${stations[Math.floor(pos)].short} and ${stations[Math.floor(pos) + 1].short}`;
+  band.setAttribute("aria-valuetext", title);
+  $("title").textContent = title;
+  $("readout").classList.toggle("real", isReal());
+  $("sub").innerHTML = !on ? "The model gets no state. The dial does nothing until you turn this back on."
+    : !reads ? ""
+    : isReal() && info ? `${bands.real.kind === "shuffled" ? "The arithmetic recording, through a translator trained on scrambled labels. " : ""}Window ${info.index + 1} of ${info.of}. The translator put it at ${info.position.toFixed(2)} on a line from calm (0) to overwhelmed (1). The model reads this as <strong>${esc(reads)}</strong>. ${info.same} of the ${info.of} windows in this recording read that way.`
+    : `The model reads this as <strong>${esc(reads)}</strong>.`;
+  $("real-row").hidden = !isReal();
+  document.querySelectorAll("[data-kind]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kind === bands.real.kind));
+  document.querySelectorAll(".preset").forEach((b, i) => {
+    const w = weight(i), full = w > 0.995;
+    b.setAttribute("aria-pressed", full ? "true" : "false");
+    b.querySelector(".mix").textContent = full ? "Tuned" : w > 0.005 ? Math.round(w * 100) + "%" : "";
+  });
+  $("instructions").disabled = !on;
+  $("instr-label").classList.toggle("disabled", !on);
+  $("instr-help").textContent = on ? "Off leaves only the state, with no instruction about what to do with it."
+    : "Nothing to adapt to while the state is off.";
+}
+
+async function refreshReads() {
+  const seq = ++readSeq;
+  try {
+    const r = await fetch("/api/read", { method: "POST", body: JSON.stringify(source()) });
+    const j = await r.json();
+    if (seq === readSeq) { reads = j.reads; info = j.of ? j : null; renderRadio(); }
+  } catch { /* the chat status line reports connection problems */ }
+}
+
+function setPos(p, snap) {
+  const n = stations.length;
+  p = Math.min(n - 1, Math.max(0, p));
+  if (isReal() || (snap && Math.abs(p - Math.round(p)) < 0.07)) p = Math.round(p);  // recordings are not blended
+  pos = Math.round(p * 100) / 100;
+  renderRadio(); refreshReads();
+}
+
+function bandPos(e) {
+  const r = $("band").getBoundingClientRect();
+  return ((e.clientX - r.left - INSET) / (r.width - 2 * INSET)) * (stations.length - 1);
+}
+
+const cap = (t) => t[0].toUpperCase() + t.slice(1);
+
+// Draws the ticks, end labels and presets of the current band.
+function buildBand() {
+  const el = $("band"), n = stations.length, per = isReal() ? 1 : 5;
+  el.querySelectorAll(".tick").forEach((t) => t.remove());
+  $("presets").innerHTML = "";
+  for (let k = 0; k <= (n - 1) * per; k++) {
+    const t = document.createElement("div");
+    t.className = "tick " + (k % per === 0 ? "major" : "minor");
+    t.style.left = `calc(${INSET}px + (100% - ${2 * INSET}px) * ${k / ((n - 1) * per)})`;
+    el.insertBefore(t, $("needle"));
+  }
+  el.setAttribute("aria-label", isReal() ? "Person dial" : "Emotional state dial");
+  $("end-left").textContent = isReal() ? "Ten people the translator never saw" : cap(stations[0].short);
+  $("end-right").textContent = isReal() ? "" : cap(stations[n - 1].short);
+  stations.forEach((s, i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.className = "preset"; b.type = "button";
+    const short = cap(s.short);
+    b.innerHTML = `<span class="full">${esc(s.name)}</span><span class="short" aria-hidden="true">${esc(short)}</span><span class="mix"></span>`;
+    b.onclick = () => setPos(i);
+    li.appendChild(b); $("presets").appendChild(li);
+  });
+}
+
+function switchBand(to) {
+  if (to === band) return;
+  bands[band].pos = pos;
+  band = to; stations = bands[to].stations; reads = ""; info = null;
+  $("band-named").setAttribute("aria-pressed", to === "named");
+  $("band-real").setAttribute("aria-pressed", to === "real");
+  buildBand(); setPos(bands[to].pos);
+}
+
+function buildRadio() {
+  const band = $("band");   // the dial element (shadows the band name inside this function only)
+  buildBand();
+  $("band-named").onclick = () => switchBand("named");
+  $("band-real").onclick = () => switchBand("real");
+  $("next").onclick = () => { bands.real.index[slot()] = ((bands.real.index[slot()] || 0) + 1) % (info ? info.of : 1); refreshReads(); };
+  document.querySelectorAll("[data-kind]").forEach((b) => { b.onclick = () => { bands.real.kind = b.dataset.kind; renderRadio(); refreshReads(); }; });
+  let dragging = false;
+  band.addEventListener("pointerdown", (e) => { dragging = true; band.setPointerCapture(e.pointerId); band.focus(); setPos(bandPos(e)); });
+  band.addEventListener("pointermove", (e) => { if (dragging) setPos(bandPos(e)); });
+  const end = (e) => { if (dragging) { dragging = false; setPos(bandPos(e), true); } };
+  band.addEventListener("pointerup", end); band.addEventListener("pointercancel", () => { dragging = false; });
+  band.addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: -0.05, ArrowDown: -0.05, ArrowRight: 0.05, ArrowUp: 0.05, PageDown: -1, PageUp: 1 }[e.key];
+    if (step) { e.preventDefault(); setPos(Math.abs(step) === 1 || isReal() ? Math.round(pos) + Math.sign(step) : pos + step); }
+    if (e.key === "Home") { e.preventDefault(); setPos(0); }
+    if (e.key === "End") { e.preventDefault(); setPos(stations.length - 1); }
+  });
+  $("signal").onchange = renderRadio;
+  window.addEventListener("resize", renderRadio);
+}
+
+// ---------- chat ----------
+function caption() {
+  if (!$("signal").checked) return "<strong>State off</strong>";
+  return `<strong>${esc(mixText())}</strong>, read as ${esc(reads)}` + ($("instructions").checked ? "" : ", no instruction to adapt");
+}
+
+function renderLog() {
+  const log = $("log");
+  log.innerHTML = "";
+  if (!msgs.length) {
+    const e = document.createElement("div"); e.className = "empty";
+    e.innerHTML = `<h2>Pick a state, then say something</h2><p>Each reply is labelled with the state it was written under. Move the dial and ask again to see what changes.</p><div class="starters"></div>`;
+    STARTERS.forEach((s) => { const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = s; b.onclick = () => send(s); e.querySelector(".starters").appendChild(b); });
+    log.appendChild(e);
+  }
+  msgs.forEach((m, i) => {
+    if (m.role === "user") {
+      const d = document.createElement("div"); d.className = "msg-user"; d.textContent = m.text; log.appendChild(d); return;
+    }
+    const d = document.createElement("article"); d.className = "reply"; d.setAttribute("aria-label", "Reply");
+    d.innerHTML = `<p class="caption">${m.caption}</p>
+      <details class="think"${m.open ? " open" : ""}><summary></summary><div class="think-text"></div></details>
+      <div class="answer"></div>`;
+    d.querySelector("details").addEventListener("toggle", (e) => { m.open = e.target.open; });
+    m.el = d; paintReply(m);
+    if (i === msgs.length - 1 && !busy) {
+      const b = document.createElement("button"); b.className = "btn again"; b.type = "button";
+      b.textContent = "Ask again at the current dial setting"; b.onclick = askAgain; d.appendChild(b);
+    }
+    log.appendChild(d);
+  });
+  $("clear").hidden = !msgs.length || busy;
+}
+
+function paintReply(m) {
+  const n = words(m.think);
+  m.el.querySelector("summary").textContent = m.thinking ? `Reasoning, ${n} words so far` : n ? `Reasoning, ${n} words` : "No reasoning";
+  m.el.querySelector(".think-text").textContent = m.think;
+  m.el.querySelector(".answer").innerHTML = rich(m.answer);
+  let note = m.el.querySelector(".note");
+  if (m.note) { if (!note) { note = document.createElement("p"); note.className = "note"; m.el.appendChild(note); } note.textContent = m.note; }
+}
+
+// The conversation the model sees: when a question has several replies, only the latest counts.
+function context(uptoUser) {
+  const out = [];
+  for (let i = 0; i <= uptoUser; i++) {
+    const m = msgs[i];
+    if (m.role === "user") out.push({ role: "user", content: m.text });
+    else if (msgs[i + 1]?.role !== "assistant" && m.answer) out.push({ role: "assistant", content: m.answer });
+  }
+  return out;
+}
+
+function setBusy(b) {
+  busy = b;
+  $("send").textContent = b ? "Stop" : "Send";
+  $("send").classList.toggle("primary", !b);
+  if (!b) $("status").textContent = "";
+}
+
+const nearBottom = () => window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 160;
+const toBottom = () => window.scrollTo(0, document.documentElement.scrollHeight);
+
+async function generate(userIdx) {
+  const m = { role: "assistant", caption: caption(), think: "", answer: "", thinking: true, open: false };
+  const body = { ...source(), signal: $("signal").checked, instructions: $("instructions").checked, messages: context(userIdx) };
+  msgs.push(m); setBusy(true); renderLog(); toBottom();
+  $("status").className = "status"; $("status").textContent = "The model is thinking";
+  controller = new AbortController();
+  try {
+    const r = await fetch("/api/chat", { method: "POST", body: JSON.stringify(body), signal: controller.signal });
+    if (!r.ok) throw new Error((await r.json()).error || "The model did not answer.");
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    let buf = "", done = false;
+    while (true) {
+      const { value, done: end } = await reader.read();
+      if (end) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split("\n"); buf = lines.pop();
+      const stick = nearBottom();
+      for (const line of lines) {
+        if (!line) continue;
+        const ev = JSON.parse(line);
+        if (ev.type === "think") m.think += ev.text;
+        if (ev.type === "answer") { m.answer += ev.text; m.thinking = false; $("status").textContent = "The model is writing"; }
+        if (ev.type === "done") done = true;
+      }
+      paintReply(m); if (stick) toBottom();
+    }
+    if (!done) m.note = "The reply was cut off before it finished.";
+    else if (!m.answer) m.note = "The model used its whole budget on reasoning and never answered. Open the reasoning to see it.";
+  } catch (err) {
+    if (err.name === "AbortError") m.note = "Stopped.";
+    else {
+      m.note = "This reply failed. Check that the radio server is still running, then ask again.";
+      $("status").className = "status error"; $("status").textContent = err.message === "Failed to fetch" ? "Could not reach the model." : err.message;
+    }
+  }
+  m.thinking = false; controller = null;
+  const keep = $("status").className.includes("error") ? $("status").textContent : "";
+  setBusy(false); $("status").textContent = keep; renderLog();
+}
+
+function send(text) {
+  text = text.trim();
+  if (!text || busy) return;
+  msgs.push({ role: "user", text });
+  $("input").value = ""; grow();
+  generate(msgs.length - 1);
+}
+
+function askAgain() {
+  if (busy) return;
+  let u = msgs.length - 1;
+  while (u >= 0 && msgs[u].role !== "user") u--;
+  if (u >= 0) generate(u);
+}
+
+function grow() { const t = $("input"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 180) + "px"; }
+
+$("form").addEventListener("submit", (e) => { e.preventDefault(); if (busy) controller?.abort(); else send($("input").value); });
+$("input").addEventListener("input", grow);
+$("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy) send($("input").value); } });
+$("clear").onclick = () => { msgs = []; $("status").textContent = ""; renderLog(); $("input").focus(); };
+
+(async function start() {
+  renderLog();
+  try {
+    const cfg = await (await fetch("/api/stations")).json();
+    bands.named.stations = cfg.named;
+    bands.real.people = cfg.real_people;
+    bands.real.stations = cfg.real_people.map((p) => ({ short: "subject " + p, name: "Subject " + p }));
+    $("band-real").disabled = !cfg.real_people.length;
+    stations = bands.named.stations;
+    buildRadio(); setPos(0);
+  } catch {
+    $("title").textContent = "Radio is off";
+    $("sub").textContent = "Could not reach the radio server. Start it, then reload this page.";
+  }
+})();
+</script>
+</body>
+</html>
