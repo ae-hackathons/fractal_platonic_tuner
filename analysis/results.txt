@@ -1,0 +1,110 @@
+Held-out windows: 277 real, shuffled AUC 0.8035886818495515 0.5443064182194617
+trained on the same 237 test windows, AUC before / after subtracting a 32s baseline: 0.8098374679213003 0.8910179640718563
+shuffled on the same 237 test windows, AUC before / after subtracting a 32s baseline: 0.5448246364414029 0.546278870829769
+Average scores by person, before normalization:
+26 0.544 1.0784 0.4159
+27 0.004 0.4066 0.3416
+28 0.3222 0.678 0.5577
+29 -0.116 0.1102 0.2145
+30 -0.1029 0.3524 0.2827
+31 0.6931 0.536 0.2288
+32 0.0746 0.2591 0.1724
+33 -0.2953 0.0916 -0.0004
+34 -0.1392 0.5263 0.293
+35 0.2712 0.7003 0.7887
+Verified scores: 700 finished: 697
+instruction on terms 18 arithmetic, shuffled [1.2, 1.04] difference 0.16
+instruction on terms 16 arithmetic, shuffled [0.89, 0.84] difference 0.05
+instruction off terms 18 arithmetic, shuffled [0.98, 0.73] difference 0.25
+instruction off terms 16 arithmetic, shuffled [0.74, 0.57] difference 0.17
+AUC change on 237 non-baseline windows after centering 0.081180496150556
+95% percentile interval across people [-0.01261827  0.14492251]
+adaptation_phrases on difference and original participant bootstrap interval [ 0.16 -0.14  0.54]
+adaptation_phrases off difference and original participant bootstrap interval [ 0.25 -0.05  0.55]
+reading_grade on difference and original participant bootstrap interval [-0.45 -1.    0.01]
+reading_grade off difference and original participant bootstrap interval [ 0.01 -0.14  0.17]
+Illustration on 0.552 I'm so glad to hear you're feeling overwhelmed! I'm here to help you create a plan that works for 
+Illustration off 0.552 Sure! Let me help you plan your week. Since you're currently in a calm and confident state, I can 
+Per-person label contrasts, original & reversed
+[[ 1.01750e+01 -2.56360e+00]
+ [ 1.26100e+00 -1.93800e+00]
+ [ 2.33143e+01 -2.33144e+01]
+ [ 1.31800e-01 -1.59000e-02]
+ [ 7.62900e-01 -4.01600e-01]
+ [-1.19591e+01  2.39270e+00]
+ [ 2.92400e-01 -5.54000e-02]
+ [ 7.78000e-02 -1.17300e-01]
+ [ 9.92510e+00 -2.06753e+01]
+ [ 2.35670e+01 -2.35312e+01]]
+Reversed direction: 10 of 10
+Increased under original mapping: 9 of 10
+style A wins: 970
+source A wins: 983
+Rows 2100 min / median / max probability mass for the pair [0.99964529 0.99998844 0.99999988]
+label letter A wins 53 of 100
+
+ label
+original rest mean log odds -7.7322 wins 3 of 20 order breakdown 2 1
+original arithmetic mean log odds -1.9774 wins 8 of 20 order breakdown 5 3
+reversed rest mean log odds 7.9466 wins 16 of 20 order breakdown 8 8
+reversed arithmetic mean log odds 0.9246 wins 10 of 20 order breakdown 5 5
+shuffled arithmetic mean log odds -7.1108 wins 4 of 20 order breakdown 2 2
+log odds paired means and participant bootstrap intervals
+original arithmetic - rest [ 5.7548 -0.7352 12.5263] positive 9 negative 1
+reversed arithmetic - rest [ -7.022  -13.7795  -0.8469] positive 1 negative 9
+difference of those differences [12.7768  0.8078 25.8185] positive 9 negative 1
+original arithmetic - shuffled [ 5.1335  1.1364 10.0512] positive 8 negative 2
+fraction choosing first concept paired means and participant bootstrap intervals
+original arithmetic - rest [ 0.25 -0.05  0.55] positive 4 negative 1
+reversed arithmetic - rest [-0.3 -0.6  0. ] positive 0 negative 3
+difference of those differences [0.55 0.05 1.1 ] positive 4 negative 1
+original arithmetic - shuffled [0.2  0.   0.45] positive 3 negative 0
+style letter A wins 970 of 1000
+
+ style
+original rest mean log odds -1.0437 wins 92 of 200 order breakdown 92 0
+original arithmetic mean log odds -0.6877 wins 94 of 200 order breakdown 94 0
+reversed rest mean log odds -0.1994 wins 97 of 200 order breakdown 97 0
+reversed arithmetic mean log odds -0.502 wins 95 of 200 order breakdown 95 0
+shuffled arithmetic mean log odds -1.0756 wins 92 of 200 order breakdown 92 0
+log odds paired means and participant bootstrap intervals
+original arithmetic - rest [ 0.356  -0.079   0.8447] positive 5 negative 5
+reversed arithmetic - rest [-0.3025 -0.8095  0.1417] positive 6 negative 4
+difference of those differences [ 0.6585 -0.2165  1.6461] positive 4 negative 6
+original arithmetic - shuffled [0.3879 0.0975 0.7194] positive 8 negative 2
+fraction choosing first concept paired means and participant bootstrap intervals
+original arithmetic - rest [0.01  0.    0.025] positive 2 negative 0
+reversed arithmetic - rest [-0.01 -0.03  0.01] positive 1 negative 3
+difference of those differences [ 0.02  -0.005  0.05 ] positive 3 negative 1
+original arithmetic - shuffled [0.01  0.    0.025] positive 2 negative 0
+source letter A wins 983 of 1000
+
+ source
+original rest mean log odds 2.4612 wins 102 of 200 order breakdown 100 2
+original arithmetic mean log odds 2.6806 wins 104 of 200 order breakdown 100 4
+reversed rest mean log odds 2.7906 wins 104 of 200 order breakdown 100 4
+reversed arithmetic mean log odds 2.7098 wins 105 of 200 order breakdown 100 5
+shuffled arithmetic mean log odds 2.5951 wins 102 of 200 order breakdown 100 2
+log odds paired means and participant bootstrap intervals
+original arithmetic - rest [0.2194 0.1288 0.3247] positive 9 negative 1
+reversed arithmetic - rest [-0.0808 -0.1984  0.0252] positive 4 negative 6
+difference of those differences [0.3002 0.1602 0.427 ] positive 9 negative 1
+original arithmetic - shuffled [0.0855 0.0119 0.1674] positive 7 negative 3
+fraction choosing first concept paired means and participant bootstrap intervals
+original arithmetic - rest [ 0.01 -0.01  0.03] positive 3 negative 1
+reversed arithmetic - rest [ 0.005 -0.015  0.025] positive 3 negative 2
+difference of those differences [ 0.005 -0.03   0.04 ] positive 3 negative 4
+original arithmetic - shuffled [0.01  0.    0.025] positive 2 negative 0
+Rows 500 min / median / max probability mass for the pair [0.00075626 0.01411463 0.04210611]
+
+ prefix
+original rest mean log odds (brief vs detailed) 3.8531
+original arithmetic mean log odds (brief vs detailed) 3.8344
+reversed rest mean log odds (brief vs detailed) 3.2263
+reversed arithmetic mean log odds (brief vs detailed) 3.7254
+shuffled arithmetic mean log odds (brief vs detailed) 3.8757
+log odds paired means and participant bootstrap intervals
+original arithmetic - rest [-0.0187 -0.4573  0.3621] positive 6 negative 4
+reversed arithmetic - rest [0.4991 0.1931 0.813 ] positive 9 negative 1
+difference of those differences [-0.5178 -0.7794 -0.2077] positive 1 negative 9
+original arithmetic - shuffled [-0.0413 -0.4106  0.2668] positive 7 negative 3

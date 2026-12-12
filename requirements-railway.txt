@@ -1,4 +1,4 @@
-# Lean runtime for the MindBridge Streamlit app. No brain model, no mne.
+# Lean runtime for the Fractal Platonic Tuner Streamlit app. No brain model, no mne.
 # The extra index makes pip pick the CPU-only torch build on Linux (about 200 MB instead of 2 GB).
 --extra-index-url https://download.pytorch.org/whl/cpu
 streamlit>=1.40

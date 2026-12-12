@@ -1,4 +1,4 @@
-# MindBridge: a linear map from a frozen brain model into a frozen LLM's prompt
+# Fractal Platonic Tuner: a linear map from a frozen brain model into a frozen LLM's prompt
 
 Epistemic status: a few days of work, one small public dataset, 10 held-out people, one small language model. The first result is solid for its size. The second is a description of the language model alone. The third is a null. The fourth is exploratory and labelled as such.
 
@@ -143,7 +143,7 @@ The sign flips with the instruction, which has a plausible story (asked to adapt
 
 ## Try it
 
-There is a small demo, MindBridge, where you can pick a preset state or one of the 10 held-out people's recordings and chat with the model while it receives that state.
+There is a small demo, Fractal Platonic Tuner, where you can pick a preset state or one of the 10 held-out people's recordings and chat with the model while it receives that state.
 
 ## Credits and licences
 

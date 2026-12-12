@@ -1,4 +1,4 @@
-"""Export the soft tokens the MindBridge Streamlit app needs, so the deployed app never
+"""Export the soft tokens the Fractal Platonic Tuner Streamlit app needs, so the deployed app never
 loads the brain model, mne or the EEG recordings.
 
 Writes mindbridge_tokens.npz:

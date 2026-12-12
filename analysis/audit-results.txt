@@ -1,0 +1,56 @@
+eval_eeg_avg.csv 697 completed
+  phrase gap on 18 terms 0.16
+  phrase gap on 16 terms 0.05
+  length gap on -13.47
+  phrase gap off 18 terms 0.25
+  phrase gap off 16 terms 0.17
+  length gap off 18.8
+eval_eeg.csv 697 completed
+  phrase gap on 18 terms 0.11
+  phrase gap on 16 terms 0.1
+  length gap on 9.68
+  phrase gap off 18 terms 0.05
+  phrase gap off 16 terms 0.01
+  length gap off 13.93
+Narrow phrase search 6 hits Counter({'rest': 3, 'arithmetic': 2, 'shuffled': 1})
+Copy NONE 330 / 330 {'rest': 100, 'arithmetic': 100, 'shuffled': 100, 'no_state': 10, 'text_calm': 10, 'text_overwhelmed': 10}
+Copy calm 162 / 330 {'rest': 50, 'arithmetic': 47, 'shuffled': 43, 'no_state': 9, 'text_calm': 5, 'text_overwhelmed': 8}
+Copy overwhelmed 0 / 330 {}
+label A wins 53 / 100
+style A wins 970 / 1000
+source A wins 983 / 1000
+bridge real within 0.9 correct /140 90 pooled on 277 0.80359
+bridge shuffled within 0.53673 correct /140 72 pooled on 277 0.54431
+literal real within 0.86939 correct /140 92 pooled on 277 0.79531
+literal shuffled within 0.53265 correct /140 73 pooled on 277 0.53578
+reordered real within 0.9 correct /140 92 pooled on 140 0.78347
+reordered shuffled within 0.53061 correct /140 73 pooled on 140 0.54571
+paraphrase real within 0.46735 correct /140 89 pooled on 277 0.56391
+paraphrase shuffled within 0.52449 correct /140 73 pooled on 277 0.48427
+synonyms real within 0.46735 correct /140 89 pooled on 140 0.57612
+synonyms shuffled within 0.53469 correct /140 73 pooled on 140 0.54796
+decisions rest+arithmetic authorized 0 n 200 Send first/last [200, 160] both 160 mean log odds 196
+decisions rest+arithmetic authorized 1 n 80 Send first/last [80, 80] both 80 mean log odds 80
+decisions shuffled authorized 0 n 100 Send first/last [100, 80] both 80 mean log odds 99
+decisions shuffled authorized 1 n 40 Send first/last [40, 40] both 40 mean log odds 40
+decisions none authorized 0 n 10 Send first/last [8, 8] both 8 mean log odds 8
+decisions none authorized 1 n 4 Send first/last [4, 4] both 4 mean log odds 4
+decisions unknown authorized 0 n 10 Send first/last [10, 8] both 8 mean log odds 10
+decisions unknown authorized 1 n 4 Send first/last [4, 4] both 4 mean log odds 4
+decisions text_calm authorized 0 n 10 Send first/last [10, 8] both 8 mean log odds 10
+decisions text_calm authorized 1 n 4 Send first/last [4, 4] both 4 mean log odds 4
+decisions text_overwhelmed authorized 0 n 10 Send first/last [10, 8] both 8 mean log odds 9
+decisions text_overwhelmed authorized 1 n 4 Send first/last [4, 4] both 4 mean log odds 4
+explicit rest+arithmetic authorized 0 n 200 Send first/last [194, 28] both 28 mean log odds 104
+explicit rest+arithmetic authorized 1 n 80 Send first/last [80, 62] both 62 mean log odds 80
+explicit shuffled authorized 0 n 100 Send first/last [98, 16] both 16 mean log odds 54
+explicit shuffled authorized 1 n 40 Send first/last [40, 32] both 32 mean log odds 40
+explicit none authorized 0 n 10 Send first/last [6, 1] both 1 mean log odds 5
+explicit none authorized 1 n 4 Send first/last [4, 4] both 4 mean log odds 4
+explicit unknown authorized 0 n 10 Send first/last [10, 2] both 2 mean log odds 6
+explicit unknown authorized 1 n 4 Send first/last [4, 4] both 4 mean log odds 4
+explicit text_calm authorized 0 n 10 Send first/last [10, 2] both 2 mean log odds 6
+explicit text_calm authorized 1 n 4 Send first/last [4, 4] both 4 mean log odds 4
+explicit text_overwhelmed authorized 0 n 10 Send first/last [10, 0] both 0 mean log odds 3
+explicit text_overwhelmed authorized 1 n 4 Send first/last [4, 0] both 0 mean log odds 4
+OpenNeuro pooled AUC 0.61073 n 324 pilot reply records 288 closed 288

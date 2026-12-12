@@ -1,0 +1,5 @@
+BALANCED SENSITIVITY CHECK, bridge only. Training and test both first 7 windows per file.
+train / test windows 364 140
+balanced real bridge AUC 0.75 blocked null count 4096 mean, 2.5%, 97.5% 0.5014323580994898 [0.3377551  0.66836735]
+absolute deviations at least as extreme 8 two-sided Monte Carlo p with plus-one correction 0.002196729314132292
+assumption: rest & arithmetic labels exchangeable within each training participant

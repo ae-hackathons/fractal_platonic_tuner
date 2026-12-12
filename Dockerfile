@@ -1,4 +1,4 @@
-# MindBridge Streamlit app for Railway. Railway builds this file when it is at the project root.
+# Fractal Platonic Tuner Streamlit app for Railway. Railway builds this file when it is at the project root.
 FROM python:3.12-slim
 WORKDIR /app
 ENV PYTHONUNBUFFERED=1 HF_HOME=/app/.hf HF_HUB_DISABLE_TELEMETRY=1

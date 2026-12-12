@@ -1,0 +1,31 @@
+eval_eeg_avg.csv mean, 95% percentile bootstrap bounds
+  adaptation_phrases on arithmetic minus rest [ 0.3  -0.3   0.88]
+  adaptation_phrases on arithmetic minus shuffled [ 0.16 -0.14  0.54]
+  adaptation_phrases off arithmetic minus rest [0.37 0.02 0.74]
+  adaptation_phrases off arithmetic minus shuffled [ 0.25 -0.05  0.55]
+  reading_grade on arithmetic minus rest [-0.357 -0.971  0.198]
+  reading_grade on arithmetic minus shuffled [-0.446 -1.     0.013]
+  reading_grade off arithmetic minus rest [-0.126 -0.475  0.251]
+  reading_grade off arithmetic minus shuffled [ 0.013 -0.141  0.17 ]
+  answer_words on arithmetic minus rest [-10.28 -21.24   0.13]
+  answer_words on arithmetic minus shuffled [-13.47 -21.05  -5.29]
+  answer_words off arithmetic minus rest [ 9.88   0.608 20.03 ]
+  answer_words off arithmetic minus shuffled [18.8   10.92  27.611]
+on calm confident 210 mean phrases and grade 0.657 7.696
+on overwhelmed confused 90 mean phrases and grade 1.956 6.28
+off calm confident 210 mean phrases and grade 0.457 8.148
+off overwhelmed confused 90 mean phrases and grade 1.511 7.954
+eval_eeg.csv mean, 95% percentile bootstrap bounds
+  adaptation_phrases on arithmetic minus rest [0.29 0.01 0.6 ]
+  adaptation_phrases on arithmetic minus shuffled [ 0.11 -0.29  0.5 ]
+  adaptation_phrases off arithmetic minus rest [ 0.29 -0.06  0.65]
+  adaptation_phrases off arithmetic minus shuffled [ 0.05 -0.29  0.34]
+  reading_grade on arithmetic minus rest [-0.278 -0.915  0.288]
+  reading_grade on arithmetic minus shuffled [ 0.068 -0.753  0.989]
+  reading_grade off arithmetic minus rest [-0.156 -0.454  0.13 ]
+  reading_grade off arithmetic minus shuffled [ 0.028 -0.326  0.318]
+  answer_words on arithmetic minus rest [ 8.24 -0.17 17.47]
+  answer_words on arithmetic minus shuffled [ 9.68  -3.69  26.301]
+  answer_words off arithmetic minus rest [20.22 10.53 30.37]
+  answer_words off arithmetic minus shuffled [13.93   0.879 28.8  ]
+Completed no-state answers identical between archives True 97 97

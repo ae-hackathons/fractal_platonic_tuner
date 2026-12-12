@@ -1,4 +1,4 @@
-"""MindBridge: tune a user state and chat with Qwen3-0.6B, which receives that state as
+"""Fractal Platonic Tuner: tune a user state and chat with Qwen3-0.6B, which receives that state as
 four soft tokens spliced into its system prompt.
 
 Two sources for the state:
@@ -27,7 +27,7 @@ SLOT = "<|BRAIN_SLOT|>"
 KIND_LABELS = {"rest": "Rest", "arithmetic": "Arithmetic", "shuffled": "Shuffled control"}
 STARTERS = ["Explain how backpropagation works.", "I have an exam tomorrow and I haven't started.", "Teach me how to cook rice."]
 
-st.set_page_config(page_title="MindBridge", layout="wide")
+st.set_page_config(page_title="Fractal Platonic Tuner", layout="wide")
 
 
 def cpu_budget():
@@ -54,7 +54,7 @@ def load_model():
         torch.set_num_threads(cpu_budget())
     tok = AutoTokenizer.from_pretrained(MODEL)
     llm = AutoModelForCausalLM.from_pretrained(MODEL, dtype=dtype).to(device).eval()
-    print(f"MindBridge: device {device}, {dtype}, cpu_count {os.cpu_count()}, torch threads {torch.get_num_threads()}", flush=True)
+    print(f"Fractal Platonic Tuner: device {device}, {dtype}, cpu_count {os.cpu_count()}, torch threads {torch.get_num_threads()}", flush=True)
     return tok, llm, device, threading.Lock()  # the lock: one reply at a time across all visitors
 
 
@@ -126,7 +126,7 @@ def stream_reply(messages, soft, signal, instructions):
         stop.set()
         worker.join()
         n = len(tok.encode(full, add_special_tokens=False))
-        print(f"MindBridge: reply of {n} tokens in {time.time() - started:.0f} s", flush=True)
+        print(f"Fractal Platonic Tuner: reply of {n} tokens in {time.time() - started:.0f} s", flush=True)
 
 
 def show_reply(reply):
@@ -152,7 +152,7 @@ def clear():
     turns.clear()
     st.session_state.pending = False
 
-st.title("MindBridge")
+st.title("Fractal Platonic Tuner")
 st.write("Chat with a small language model that is handed your state of mind alongside your message. "
          "Pick the state from a dial of presets, or play it from a real brain recording, and compare how the replies change.")
 

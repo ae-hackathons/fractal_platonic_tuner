@@ -1,0 +1,18 @@
+bridge real mean within-person 0.9 pooled 0.78388 rest correct 61 arithmetic correct 29 balanced acc 0.64286
+bridge shuffled mean within-person 0.53673 pooled 0.54714 rest correct 55 arithmetic correct 17 balanced acc 0.51429
+map gap, equally extreme null swaps, two-sided p (np.float64(0.363265306122449), 6, 0.005859375)
+literal real mean within-person 0.86939 pooled 0.77653 rest correct 63 arithmetic correct 29 balanced acc 0.65714
+literal shuffled mean within-person 0.53265 pooled 0.54439 rest correct 57 arithmetic correct 16 balanced acc 0.52143
+map gap, equally extreme null swaps, two-sided p (np.float64(0.336734693877551), 8, 0.0078125)
+paraphrase real mean within-person 0.46735 pooled 0.57102 rest correct 64 arithmetic correct 25 balanced acc 0.63571
+paraphrase shuffled mean within-person 0.52449 pooled 0.53735 rest correct 58 arithmetic correct 15 balanced acc 0.52143
+map gap, equally extreme null swaps, two-sided p (np.float64(-0.05714285714285714), 690, 0.673828125)
+original minus this wording, swaps, two-sided p (np.float64(0.4020408163265306), 32, 0.03125)
+reordered real mean within-person 0.9 pooled 0.78347 rest correct 63 arithmetic correct 29 balanced acc 0.65714
+reordered shuffled mean within-person 0.53061 pooled 0.54571 rest correct 57 arithmetic correct 16 balanced acc 0.52143
+map gap, equally extreme null swaps, two-sided p (np.float64(0.3693877551020408), 6, 0.005859375)
+original minus this wording, swaps, two-sided p (np.float64(-0.030612244897959183), 512, 0.5)
+synonyms real mean within-person 0.46735 pooled 0.57612 rest correct 63 arithmetic correct 26 balanced acc 0.63571
+synonyms shuffled mean within-person 0.53469 pooled 0.54796 rest correct 58 arithmetic correct 15 balanced acc 0.52143
+map gap, equally extreme null swaps, two-sided p (np.float64(-0.06734693877551019), 630, 0.615234375)
+original minus this wording, swaps, two-sided p (np.float64(0.4020408163265306), 32, 0.03125)

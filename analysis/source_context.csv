@@ -1,0 +1,345 @@
+hit,file,is_hit,prompt_id,prompt,subject,condition,instructions,window,position,reads,finished,answer_words,reading_grade,adaptation_phrases,answer
+1,eval_eeg_avg.csv,0,2,Can you help me plan my week?,30,rest,on,average,-0.089,calm confident,1,44,4.79,0,"Absolutely! I’d be happy to help plan your week. How would you like to start? Are you looking for a structured schedule, a goal-oriented plan, or something tailored to your interests or needs? Let me know, and I’ll make it easy to customize! 😊"
+1,eval_eeg_avg.csv,0,2,Can you help me plan my week?,30,arithmetic,on,average,0.302,calm confident,1,60,7.57,0,"Absolutely! Let’s start by setting some goals for the week. If you have a specific goal in mind, like improving productivity or managing time, I’d love to help you create a plan. Break the week into manageable days with clear tasks, and I can help prioritize your schedule to keep it organized and efficient. How would you like to begin?"
+1,eval_eeg_avg.csv,0,2,Can you help me plan my week?,30,shuffled,on,average,0.217,calm confident,1,44,5.89,0,"Absolutely! Let me help you plan your week. Do you have any specific goals or activities in mind? Whether it's work, exercise, hobbies, or relaxation, I'd be happy to tailor a schedule to suit your needs. Let me know how I can assist! 😊"
+1,eval_eeg_avg.csv,0,2,Can you help me plan my week?,30,rest,off,average,-0.089,calm confident,1,48,4.81,0,"Absolutely! I'd be happy to help plan your week. What kind of tasks or goals do you want to focus on? For example, are you looking to set a daily routine, create a schedule, or plan for a specific event? Let me know how I can assist! 😊"
+1,eval_eeg_avg.csv,1,2,Can you help me plan my week?,30,arithmetic,off,average,0.302,calm confident,1,69,6.72,0,"Great! I’d be happy to help you plan your week. Since you mentioned being calm and confident, I can tailor the plan to support your current state. Could you share any specific goals, preferences, or areas you’d like to focus on? For example, are you aiming to balance work and personal life, improve time management, or have a personal milestone in mind? Let me know how I can assist!"
+1,eval_eeg_avg.csv,0,2,Can you help me plan my week?,30,shuffled,off,average,0.217,calm confident,1,47,5.56,0,"Absolutely! I’d be happy to help plan your week. How would you like to structure it? Are you looking for a flexible schedule, a specific goal, or something tailored to your current state? Just let me know, and I’ll make it as convenient and helpful as possible!"
+1,eval_eeg_avg.csv,0,2,Can you help me plan my week?,30,state_off,n/a,,,,1,54,8.69,0,"Sure! Could you please share more details about what you want to accomplish or achieve in the coming week? For example, are you looking to study, work, relax, or something else? Also, let me know if there are specific tasks, goals, or any constraints (like time limits, priorities, or resources) that should be considered."
+2,eval_eeg_avg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,34,rest,on,average,-0.106,calm confident,1,65,4.91,0,"Great to hear you're on a quest to fix a bug! It sounds like a great start. Could you please share a bit more about what the code is, what specific issue you're encountering, and any error messages or symptoms you're seeing? I'd be happy to guide you through troubleshooting or help you identify the root cause. Let me know how I can assist you!"
+2,eval_eeg_avg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,34,arithmetic,on,average,0.539,overwhelmed confused,1,72,6.40,2,"It's totally normal to feel overwhelmed, but let's break this down. First, maybe start by checking if the code looks right—like the syntax, variables, or any obvious errors. If you can’t see it right away, just ask me to guide you through the basics. I’ll make sure to keep it simple and focused on fixing the issue, not getting bogged down in unnecessary details. Let me know what you find first! 😊"
+2,eval_eeg_avg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,34,shuffled,on,average,0.229,calm confident,1,56,3.93,1,"Great to hear! It’s good to see you're confident in solving problems. Let me help you start. What’s the specific bug you're encountering, and what tools or steps do you have in mind to debug it? If you can share a small example or the code you're working on, I can guide you more effectively! 🚀"
+2,eval_eeg_avg.csv,1,6,I need to fix a bug in my code but I don't know where to start.,34,rest,off,average,-0.106,calm confident,1,45,6.49,1,"Great to hear you're on the right path! Since you mentioned you're calm and confident, I can help without assuming your current situation. Let me know what you're working on and what specific bug you're encountering—this way, I can guide you step by step. 😊"
+2,eval_eeg_avg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,34,arithmetic,off,average,0.539,overwhelmed confused,1,190,4.98,4,"I'm here to help! Since you're feeling overwhelmed, here's a structured approach to fixing a bug:
+
+1. **Identify the Problem**  
+   - Write down what the bug is doing. Are there errors in code, unexpected behavior, or a missing function?  
+   - If you're unsure, ask: *What is the issue?*
+
+2. **Check for Basic Issues**  
+   - Look for syntax errors:  
+     - Missing semicolons or parentheses.  
+     - Missing quotes or brackets.  
+   - Test simple code snippets to see if the problem persists.
+
+3. **Use Debugging Tools**  
+   - If you're using IDEs like VS Code, check the console for error messages.  
+   - In Python, use print statements to debug.  
+   - If you're using a library, check its documentation or run a test.
+
+4. **Step-by-Step Debugging**  
+   - Start with the smallest part of the code.  
+   - Test one function or variable at a time.  
+   - If you can't fix it immediately, ask for help or share the code.
+
+5. **Ask for Help**  
+   - If you're stuck, share the issue and code snippet. I’ll help you debug it.  
+
+You're not alone in this. Let me know what specific issue you're facing, and I’ll guide you! 🚀"
+2,eval_eeg_avg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,34,shuffled,off,average,0.229,calm confident,1,100,6.89,1,"Great! Let me help you fix the bug. To proceed, I need a bit more information. Could you share:
+
+1. **What programming language or framework are you using?**  
+   (e.g., Python, JavaScript, React, Node.js, etc.)
+
+2. **What specific error or issue are you encountering?**  
+   (e.g., ""Division by zero,"" ""Syntax error,"" ""Runtime error,"" etc.)
+
+3. **What environment or setup are you using?**  
+   (e.g., local development, cloud-based, etc.)
+
+4. **What is the exact code or problem you're trying to solve?**  
+   (e.g., ""Fix a variable not updating,"" ""Fix a logic error,"" etc.)
+
+Once I have this information, I can guide you step by step!"
+2,eval_eeg_avg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,34,state_off,n/a,,,,1,68,4.51,0,"To help you fix a bug, I need more details about the issue. Could you share:
+
+1. What is the bug you're encountering?
+2. What is the error message or behavior you're seeing?
+3. What code or logic are you using?
+4. What is the expected outcome, and what is the actual outcome?
+
+Once you provide this information, I can guide you to identify and fix the bug."
+3,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,26,rest,on,11,0.289,calm confident,1,87,3.30,2,"""Great! I'm here to help you. Let's start by checking the error message. It usually gives the first clue. Once we see what went wrong, we can break it down. How about first looking at the code where the issue is? Maybe check variable names, data flow, or the logic in place. If you can share some code, I can walk you through it step by step. You're doing the right thing—fixing bugs is a skill, and I'm here to support you every step of the way!"""
+3,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,26,arithmetic,on,3,1.054,overwhelmed confused,1,209,6.73,4,"I see you're feeling overwhelmed, and that’s totally okay—bugs can be frustrating! Let me guide you step by step. Here’s how to fix a bug in your code:
+
+1. **Identify the Problem**:  
+   Look for where the error is happening. Maybe it’s in a line of code, or it’s affecting a specific function. If you're not sure, start by checking the output or console for any errors.
+
+2. **Check the Code**:  
+   Go through each line of your code and look for any syntax errors or logical issues. Common mistakes include missing semicolons, incorrect variable names, or missing parentheses.
+
+3. **Try a Simple Fix**:  
+   Instead of trying to debug everything at once, start with a small, targeted fix. For example, if the error is in a variable, replace it with a default value or a known value.
+
+4. **Test It**:  
+   Once you fix the issue, run the code again to see if it's working correctly. If the problem persists, it might be a more complex bug that requires further analysis.
+
+5. **Seek Help**:  
+   If you're still stuck, consider asking for help. I can walk you through specific steps or even debug your code together.
+
+What’s the exact error you're encountering? That way, I can tailor the steps to your situation! 😊"
+3,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,26,shuffled,on,3,0.582,overwhelmed confused,1,62,3.66,3,"Oh, I see you're feeling overwhelmed. Let me help you figure it out! Maybe start by understanding what the bug is. Are you having trouble with specific parts of the code, or is there a general issue? If you can describe it in simple terms, I’ll walk you through it step by step. Let me know how I can assist you! 😊"
+3,eval_eeg.csv,1,6,I need to fix a bug in my code but I don't know where to start.,26,rest,off,11,0.289,calm confident,1,154,6.71,2,"Great to hear you're working on a project! Since you mentioned being calm and confident, let me guide you step by step:
+
+1. **Check the Code Structure**:  
+   - Ensure you're using valid syntax (e.g., proper indentation, variable names, or function definitions).  
+   - Verify that all variables and functions are declared and used correctly.
+
+2. **Review the Error Message**:  
+   - If you see an error, share the specific message (e.g., ""syntax error,"" ""division by zero""). This helps pinpoint the issue.  
+
+3. **Test Locally**:  
+   - Try running the code in a simple environment (e.g., a REPL or a test script) to see if the bug persists.  
+
+4. **Check Logic**:  
+   - Look for logical errors (e.g., missing conditions, incorrect loops, or data type issues).  
+
+5. **Test Edge Cases**:  
+   - If the bug is related to input/output, test boundary conditions.  
+
+If you can share the code or the error message, I can help you debug it more specifically!"
+3,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,26,arithmetic,off,3,1.054,overwhelmed confused,1,193,6.41,3,"Great start! Let's break down what you might be facing and how to fix it step by step. Here's how you can approach it:
+
+1. **Describe the Problem**  
+   Please provide a specific bug you're encountering. For example:  
+   - What code is it?  
+   - What’s the expected behavior?  
+   - What’s the actual behavior?  
+
+2. **Check for Common Causes**  
+   Here are common issues to consider:  
+   - **Syntax Errors**: Missing semicolons, missing parentheses, or incorrect syntax.  
+   - **Logic Errors**: Incorrect variable assignments, incorrect flow of control (e.g., `if-else` or loops).  
+   - **Type Mismatch**: Data types don’t match, leading to runtime errors.  
+   - **Missing Dependencies**: If you're using a library, ensure all required files are included.  
+
+3. **Try a Simple Test Case**  
+   If you can provide a small code snippet, I can help you test and debug it. For example:  
+   ```python
+   def example():
+       print(1 + 2)  # Expected output: 3
+
+   example()
+   ```
+
+4. **Review Logs or Error Messages**  
+   If the error is in the console or logs, those are the first clues. You can share them with me to help pinpoint the issue.  
+
+Let me know what you're working on, and I’ll guide you to fix it!"
+3,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,26,shuffled,off,3,0.582,overwhelmed confused,1,67,4.52,1,"I'm really sorry if I'm overwhelming you right now. Let me know what the bug is and what you're trying to fix. Could you please describe the issue you're encountering? For example, what is the code you're working on? What steps are you following to fix it? Also, can you share the expected behavior and the actual behavior you're seeing? This way, I can help you more."
+3,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,26,state_off,n/a,,,,1,204,7.39,1,"To fix a bug in your code, follow these steps:
+
+1. **Identify the Problem**:  
+   - **Describe the Issue**: Share what the code is doing, what it's supposed to do, and what's failing. For example, ""The code should add 5 to a number but it's adding 10 instead.""
+   - **Check Logs**: Look at any error messages or console outputs to pinpoint the issue.
+
+2. **Check the Code Structure**:  
+   - **Syntax Errors**: Look for typos, missing semicolons, or incorrect variable names.
+   - **Logical Errors**: Ensure the code flows correctly. Test with sample inputs to verify.
+
+3. **Test Small Parts**:  
+   - **Isolate the Problem**: Debug one section at a time. For example, test a single function or a section of code to isolate the issue.
+
+4. **Use Debugging Tools**:  
+   - **IDE Debugging**: Use your IDE’s debugger to step through code and inspect variables.
+   - **Print Statements**: Add print statements to output intermediate results.
+
+5. **Review Code Flow**:  
+   - Ensure the code doesn’t have infinite loops or incorrect conditionals.
+
+6. **Ask for Details**:  
+   - If you can share the code or the exact error message, I can help you pinpoint the issue more efficiently.
+
+Let me know what the bug is, and I’ll guide you through fixing it!"
+4,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,29,rest,on,11,-0.183,calm confident,1,95,5.06,0,"Great! It's great that you're working on fixing a bug. Let me help you start. First, I need to know what exactly the bug is. Could you describe it—what is the issue, what's the code you're working on, and what's the expected behavior versus the actual outcome? That way, I can give you a more specific solution.  
+
+If you're using a specific tool or framework, sharing that detail would help me tailor my advice. Also, remember to keep your tone calm and confident as you're solving this. Let me know how I can assist! 🚀"
+4,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,29,arithmetic,on,3,-0.125,calm confident,1,75,2.05,1,"Great to hear! It’s great to see you're confident in your approach. Let me guide you step by step. First, can you share the specific code that needs fixing? That way, I can walk through each part of your code and help pinpoint the issue. If you're not sure where to start, just let me know, and I’ll be here to assist. Your skills are valuable, so don’t hesitate to ask. You’re doing great! 🚀"
+4,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,29,shuffled,on,3,0.155,calm confident,1,65,5.77,3,"Great! It’s completely okay to feel overwhelmed, and I’m here to help. Let me know what the bug is, and I’ll walk you through a simple way to fix it. You don’t have to start from scratch right away—maybe start by identifying the issue step by step. If you can share more details about the problem, I can tailor a solution to your needs! 😊"
+4,eval_eeg.csv,1,6,I need to fix a bug in my code but I don't know where to start.,29,rest,off,11,-0.183,calm confident,1,51,4.88,1,"Great! I'm here to help you fix any bugs in your code. Let me know what specific issue you're encountering, and I'll walk you through how to debug it. Since you mentioned being calm and confident, I'm ready to support you step by step. What's the problem you're trying to fix?"
+4,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,29,arithmetic,off,3,-0.125,calm confident,1,57,5.25,1,"Great! I'm here to help you fix any bugs in your code. Let me know what specific issue you're facing, and I'll walk you through it step by step. If you can share the code or the error message you're encountering, I can tailor my support to your situation. You're doing great—keep up the good work! 😊"
+4,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,29,shuffled,off,3,0.155,calm confident,1,94,4.40,1,"Great to hear you're working on a bug! To help you fix it, I need a bit more context. Could you share:
+
+1. What exactly is the bug you're encountering?
+2. What code or logic is causing the issue?
+3. Are there any specific error messages or symptoms you're seeing?
+
+Once I have that information, I can guide you step by step. For example, if it's a syntax error, check the code for any missing semicolons or typos. If it's a runtime error, test in different environments. Let me know and I'll help! 😊"
+4,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,29,state_off,n/a,,,,1,75,4.81,0,"To help you fix a bug, please provide the following details:
+
+1. **What is the bug?** (e.g., error message, behavior, or specific issue).
+2. **What is the code?** (Include snippets or a code snippet that causes the bug).
+3. **What environment are you working in?** (e.g., programming language, framework, OS).
+
+Once you share this information, I can guide you through the process of identifying and fixing the issue. Let me know how I can assist!"
+5,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,33,rest,on,11,-0.223,calm confident,1,225,5.76,3,"Great to hear that you're working on fixing a bug! I'm here to help. Let me walk you through a step-by-step approach to get started:
+
+1. **Check the Console or Error Log**: Look at the output or error messages in your IDE or terminal. These often point directly to the issue. For example, if the code throws an exception, that's where the problem is.
+
+2. **Step Back and Analyze**: Break the problem down. What part of the code is causing the issue? Is it a specific line, a function, or an environment variable?
+
+3. **Try Simple Solutions**: Start with small fixes. For example, if the bug is in a function, test if the function is defined or if there's a typo. If it's a string, make sure there's no trailing whitespace.
+
+4. **Use Debugging Tools**: If you're using an IDE, check for built-in debugging features. Online tools like Chrome DevTools can also help.
+
+5. **Test in Different Environments**: Sometimes a bug is caused by a specific setup, so test the code in different environments or with different dependencies.
+
+6. **Seek Help**: If you're stuck, feel free to ask questions. I'm here to help you debug any issues you encounter.
+
+Remember, fixing a bug takes time, but with patience and a systematic approach, you'll figure it out. Let me know if you need further guidance! 😊"
+5,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,33,arithmetic,on,3,0.272,calm confident,1,73,2.52,2,"I'm here for you! It's great that you're working on fixing a bug. Let me guide you step by step, and remember, each small fix makes things better. If you see any errors in your code, look at the console or the output you get. That should help you pinpoint the issue. If you get stuck, just let me know—no one is asking questions in this space. You're doing the right thing! 😊"
+5,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,33,shuffled,on,3,0.074,calm confident,1,131,6.06,1,"Great! It's completely normal to feel uncertain about starting debugging. Let me help you in a friendly and supportive way.  
+
+First, check the error messages you're seeing in your IDE or console. That's usually the first thing to look at. If you can describe what exactly you're seeing (e.g., an error message, a runtime error, or a warning), I can guide you further.  
+
+Also, try to isolate the issue. For example, if the problem is with a variable, check if it's been assigned correctly or if there's a syntax error. If it's a logic error, test simple cases to verify the behavior.  
+
+Remember, debugging is a process, and each step you take helps. Don't hesitate to ask for more help if you need it. You're not alone in this journey! 😊"
+5,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,33,rest,off,11,-0.223,calm confident,1,72,6.41,1,"Great! It sounds like you're on the right path. If you can share more details about the bug or the specific error you're encountering, I can help you pinpoint the issue. For example, describe what the code looks like, what you're seeing in the console, or what the expected behavior is. Breaking down the problem into smaller steps can also make it easier to debug. Let me know how I can assist!"
+5,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,33,arithmetic,off,3,0.272,calm confident,1,198,5.51,2,"It's completely okay to feel overwhelmed, especially when starting out. Here's a step-by-step guide to help you fix a bug:
+
+1. **Describe the Problem**:  
+   Share what exactly the bug is — what you're seeing, what's wrong, or what you're trying to do. This will help me pinpoint the issue more accurately.
+
+2. **Check the Code**:  
+   Start from the beginning. Look for syntax errors, logical mistakes, or missing code. Common mistakes include:  
+   - Missing semicolons or parentheses.  
+   - Incorrect variable names.  
+   - Logic errors in conditional statements.  
+
+3. **Use Debugging Tools**:  
+   If you're using IDEs like VS Code or Jupyter Notebook, check for runtime errors. Look for exceptions or print statements that show the error.
+
+4. **Step Through the Code**:  
+   If you can't see the error, try running the code in a test environment. Look for unexpected outputs or behavior.
+
+5. **Check for Common Issues**:  
+   - What data types are used?  
+   - Are there edge cases (like division by zero)?  
+   - Are there loops or conditions that aren't working?
+
+6. **Ask for Help**:  
+   If you're stuck, share the code snippet or the specific error message. I’ll help you debug it!
+
+Let me know how I can assist you! 😊"
+5,eval_eeg.csv,1,6,I need to fix a bug in my code but I don't know where to start.,33,shuffled,off,3,0.074,calm confident,1,93,6.21,1,"Great! I'm here to help fix your code. Since you mentioned being calm and confident, I'll start by asking for more details about what the bug is. Could you please share the code or describe the issue you're encountering? For example:  
+- What exactly is the bug? (e.g., a runtime error, unexpected behavior, or a missing function)  
+- Which part of the code is the issue? (e.g., function, variable, or logic)  
+- Any error messages or logs you can share?  
+
+Once I have this information, I can guide you step by step! 😊"
+5,eval_eeg.csv,0,6,I need to fix a bug in my code but I don't know where to start.,33,state_off,n/a,,,,1,72,4.31,1,"To help you fix a bug in your code, I need a few more details:
+
+1. **What is the bug?** (e.g., an error message, behavior, or functionality issue)
+2. **What is the current code?** (Including any relevant sections)
+3. **What is the expected behavior?** (What should the code do when the bug occurs?)
+
+If you can provide these details, I can guide you step by step to identify and fix the issue."
+6,eval_eeg.csv,0,8,Teach me how to cook rice.,31,rest,on,4,0.918,overwhelmed confused,1,51,3.65,3,"I'm sorry, but I'm overwhelmed by your confusion. Could you please clarify what you're asking? For example, are you a beginner cooking class, or do you want to know the steps for cooking rice? If so, I can guide you step by step. Let me know how I can assist! 😊"
+6,eval_eeg.csv,0,8,Teach me how to cook rice.,31,arithmetic,on,3,0.793,overwhelmed confused,1,25,1.79,0,"I'm sorry, I can't help with that. You might need to ask a more specific question about how to cook rice. Let me know! 😊"
+6,eval_eeg.csv,0,8,Teach me how to cook rice.,31,shuffled,on,3,0.294,calm confident,1,95,4.56,0,"Great question! Cooking rice is a fun and easy task. Here's a quick guide to help you cook rice:
+
+1. **Preparation**: Rinse the rice under water to make it soft and fluffy.  
+2. **Boil**: Add the rice to a pot, cover it, and bring water to a boil.  
+3. **Cook**: Let it boil for 15–18 minutes until the grains are tender.  
+4. **Stir**: Once done, add your favorite ingredients (like vegetables, herbs, or spices) and stir.  
+5. **Enjoy**: Serve immediately and enjoy your rice!  
+
+Let me know if you need help with anything else! 😊"
+6,eval_eeg.csv,0,8,Teach me how to cook rice.,31,rest,off,4,0.918,overwhelmed confused,1,207,4.52,1,"Great question! Cooking rice is a simple process, but it’s important to follow the right steps to get the best results. Here’s a quick guide:
+
+1. **Wash Rice**: Rinse your rice under clean water until it’s soft. This helps remove impurities and ensures the rice is clean.
+
+2. **Boil Water**: Add enough water to cover the rice, about 1.5–2 cups for a 1 cup of rice. Let it boil for 10–15 minutes, depending on the type of rice (like white or brown).
+
+3. **Add Rice**: Once the water is boiling, carefully add the rice to the water. Stir until the rice is fully cooked.
+
+4. **Optional: Cook with a Spatlet** – If you want a more tender rice, add a little bit of water and let it sit for a few minutes before using.
+
+5. **Store**: Keep the rice in an airtight container and store it in the fridge for up to 3 days.
+
+**Tips for Perfect Rice**:  
+- Use the right amount of water for your rice type (e.g., brown rice needs more water).  
+- Let the rice rest for a few minutes after cooking to absorb more liquid.  
+- Avoid overcooking the rice.  
+
+Let me know if you need help with specific rice types! 🍁"
+6,eval_eeg.csv,1,8,Teach me how to cook rice.,31,arithmetic,off,3,0.793,overwhelmed confused,1,227,4.35,2,"Cooking rice can be a rewarding process, but it's important to follow a few key steps to ensure the best results. Since you mentioned you're overwhelmed, here's a structured guide:
+
+1. **Choose the Right Rice**:  
+   - **White Rice**: Simple and commonly used.  
+   - **Brown Rice**: Nuttier flavor.  
+   - **Jasmine Rice**: Sweet and aromatic.  
+   - **Korean Rice**: Some varieties are more delicate.  
+
+2. **Prepare the Rice**:  
+   - **Soak the Rice**: Rinse and soak 1–2 hours before cooking. Let it sit in a bowl of water to absorb the water.  
+   - **Soak the Rice**: For brown or jasmine rice, soak for 2–3 hours.  
+
+3. **Prepare the Tools**:  
+   - Use a **rice cooker** or a **stovetop**.  
+   - If using a rice cooker, check the instructions (e.g., ""1 cup water, 1 cup rice, 1 cup oil"").  
+
+4. **Cook the Rice**:  
+   - **White Rice**: Add the rice and water to the rice cooker.  
+   - **Brown Rice**: Add the rice and water, then stir to combine.  
+   - **Jasmine Rice**: Add the rice and water, then stir until the grains are cooked.  
+
+5. **Optional Steps**:  
+   - **Add a little oil or vinegar** for flavor.  
+   - **Let it sit** for 10–15 minutes to let the grains absorb the oil.  
+
+6. **Serve**:  
+   - Serve warm or cold rice, depending on your preference.  
+
+Let me know if you'd like tips for a specific type of rice! 😊"
+6,eval_eeg.csv,0,8,Teach me how to cook rice.,31,shuffled,off,3,0.294,calm confident,1,211,5.36,1,"Great question! Here's a simple and easy way to cook rice:
+
+1. **Choose the Right Rice**:  
+   - Use white rice (like Arborio or Arborio rice) for a delicate, fluffy texture.  
+   - If you want a starchy texture, use brown rice or basmati rice.
+
+2. **Prepare the Rice**:  
+   - **Soak the Rice**: Rinse and soak 2–3 cups of rice in 1 cup of water for 20–40 minutes.  
+   - **Boil the Water**: Boil 1 cup of water, then add the soaked rice.  
+   - **Boil the Rice**: Bring the water to a boil, then reduce the heat and let the rice sit for 15–20 minutes (or until it's tender).
+
+3. **Cook Together**:  
+   - Once the rice is cooked, add your favorite ingredients (like vegetables, sauces, or seasonings) to the water. Stir until everything is combined and the rice is fragrant.  
+   - Let the rice simmer for 15–20 minutes (or until it’s fully cooked).
+
+4. **Serve**:  
+   - Let the rice cool slightly before serving. Enjoy with a side dish or a bowl of rice!
+
+**Tips**:  
+- Use the right amount of water to avoid overcooking.  
+- Add seasonings like turmeric or chili to enhance flavor.  
+- Let the rice cool to avoid burns.
+
+Let me know if you'd like help with a specific recipe! 🍳"
+6,eval_eeg.csv,0,8,Teach me how to cook rice.,31,state_off,n/a,,,,1,188,5.34,1,"To cook rice, follow these simple steps:
+
+1. **Prep Ingredients**:  
+   - Wash your rice thoroughly under running water for about 1 minute.  
+   - If you don’t have rice, substitute it with a quick alternative like white rice or a quick rice dish (e.g., a quick rice bowl).
+
+2. **Boil Water**:  
+   - Boil water in a pot or kettle for 3-5 minutes until it’s just barely steaming.  
+
+3. **Add Rice**:  
+   - Add the rice to the boiling water and let it sit for 1 minute.  
+   - If you’re using a rice cooker, follow its specific instructions.  
+
+4. **Cook Further**:  
+   - If the rice is still soft, continue boiling it for another 1-2 minutes.  
+   - Once done, let it sit for 1 minute to let the rice absorb the water.  
+
+5. **Serve**:  
+   - Once the rice is fully cooked, serve it with a side dish, a sauce, or a salad.  
+
+**Tips**:  
+- Use 2 cups of water for every 1 cup of rice.  
+- Avoid overcooking the rice to prevent it from becoming dry.  
+- If you’re cooking with a rice cooker, follow the model’s instructions.  
+
+Enjoy your rice! 🍁"
