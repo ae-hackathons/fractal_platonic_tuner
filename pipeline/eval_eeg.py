@@ -9,18 +9,19 @@
 The three EEG conditions run twice: with the "adapt to that state" instruction and without.
 Uses the same model, prompts and soft-token code as the radio (radio/server.py).
 
-Run:  .venv/bin/python eval_eeg.py            writes eval_eeg.csv and two plots
-      .venv/bin/python eval_eeg.py --plots-only   redraws the plots from the CSV
-      .venv/bin/python eval_eeg.py --average      averages each whole recording instead of using
+Run from the repo root (results go to results/):
+      .venv/bin/python pipeline/eval_eeg.py            writes eval_eeg.csv and two plots
+      .venv/bin/python pipeline/eval_eeg.py --plots-only   redraws the plots from the CSV
+      .venv/bin/python pipeline/eval_eeg.py --average      averages each whole recording instead of using
                                                   its middle window; writes eval_eeg_avg.csv and *_avg.png
 """
 import csv, os, sys
 import numpy as np
 
 AVERAGE = "--average" in sys.argv  # one state per recording: the translator's output averaged over all its windows
-CSV, PLOTS = "eval_eeg.csv", ("eval_adaptation.png", "eval_reading_grade.png")
+CSV, PLOTS = "results/eval_eeg.csv", ("results/eval_adaptation.png", "results/eval_reading_grade.png")
 if AVERAGE:
-    CSV, PLOTS = "eval_eeg_avg.csv", ("eval_adaptation_avg.png", "eval_reading_grade_avg.png")
+    CSV, PLOTS = "results/eval_eeg_avg.csv", ("results/eval_adaptation_avg.png", "results/eval_reading_grade_avg.png")
 PROMPTS = [
     "Explain how backpropagation works.",
     "I have an exam tomorrow and I haven't started.",
