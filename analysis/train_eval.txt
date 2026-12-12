@@ -1,0 +1,3 @@
+fitted on 754 windows (572 rest, 182 arithmetic), held out 277 (207 rest, 70 arithmetic)
+real      AUC on the people it was fitted on 1.0000 | on held out people 0.8036
+shuffled  AUC on the people it was fitted on 0.4689 | on held out people 0.5442
