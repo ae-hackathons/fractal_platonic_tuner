@@ -39,7 +39,7 @@ Open `docs/index.html` in any browser.
 
 ## Repository map
 
-- `docs/index.html`: self-contained 3D brain-to-LLM replay for all 10 held-out subjects
+- `docs/index.html`: self-contained 3D brain-to-LLM replay for all 10 held-out subjects, with a guided "How it works" tour (arrow keys step through it)
 - `pipeline/eegmat_bridge.py`: ridge regression bridge (trained on 26 subjects, tested on 10) and scrambled control
 - `pipeline/eval_eeg.py`: 700-reply evaluation harness across rest, arithmetic and scrambled controls
 - `results/`: every generated reply and the summary plots
