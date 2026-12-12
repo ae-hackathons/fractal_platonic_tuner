@@ -4,3 +4,5 @@
 !requirements-railway.txt
 !.streamlit
 !.streamlit/config.toml
+!static
+!static/*
