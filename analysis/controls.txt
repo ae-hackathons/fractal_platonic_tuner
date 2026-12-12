@@ -1,0 +1,72 @@
+Original paired label arithmetic minus rest and change vs reversal (np.float64(5.754820537567139), 164, 0.16015625) (np.float64(12.776831912994385), 92, 0.08984375)
+Original paired style arithmetic minus rest and change vs reversal (np.float64(0.3559949970245361), 226, 0.220703125) (np.float64(0.6585337829589843), 268, 0.26171875)
+Original paired source arithmetic minus rest and change vs reversal (np.float64(0.21937542915344238), 4, 0.00390625) (np.float64(0.30015117645263667), 8, 0.0078125)
+literal real letter A wins by order /277 [50, 231] min pair mass 0.9999046325683594
+bridge real pooled 277 0.80359 matched 140 0.78388
+literal real pooled 277 0.79531 matched 140 0.77653
+matched 140 accuracy at zero log odds (balanced) 0.6571428571428571 rest correct /70 63 arithmetic correct /70 29
+matched 140 by order [np.float64(0.7684), np.float64(0.772)]
+literal shuffled letter A wins by order /277 [66, 214] min pair mass 0.9999122619628906
+bridge shuffled pooled 277 0.54431 matched 140 0.54714
+literal shuffled pooled 277 0.53578 matched 140 0.54439
+matched 140 accuracy at zero log odds (balanced) 0.5214285714285715 rest correct /70 57 arithmetic correct /70 16
+matched 140 by order [np.float64(0.5411), np.float64(0.5454)]
+paraphrase real letter A wins by order /277 [46, 268] min pair mass 0.9996681809425354
+bridge real pooled 277 0.80359 matched 140 0.78388
+paraphrase real pooled 277 0.56391 matched 140 0.57102
+matched 140 accuracy at zero log odds (balanced) 0.6357142857142857 rest correct /70 64 arithmetic correct /70 25
+matched 140 by order [np.float64(0.5606), np.float64(0.581)]
+paraphrase shuffled letter A wins by order /277 [63, 266] min pair mass 0.9996643662452698
+bridge shuffled pooled 277 0.54431 matched 140 0.54714
+paraphrase shuffled pooled 277 0.48427 matched 140 0.53735
+matched 140 accuracy at zero log odds (balanced) 0.5214285714285715 rest correct /70 58 arithmetic correct /70 15
+matched 140 by order [np.float64(0.5278), np.float64(0.5548)]
+bridge real mean within-person AUC 0.9 per-person [1.    0.918 0.898 0.918 1.    0.347 0.918 1.    1.    1.   ]
+excess over .5, swaps as extreme, p (np.float64(0.4), 4, 0.00390625)
+bridge shuffled mean within-person AUC 0.53673 per-person [0.469 0.694 0.633 0.327 0.449 0.51  0.041 0.592 0.694 0.959]
+excess over .5, swaps as extreme, p (np.float64(0.03673469387755102), 664, 0.6484375)
+bridge real minus shuffled, swaps as extreme, p (np.float64(0.363265306122449), 6, 0.005859375)
+rank correlation vs bridge (real) 1.0
+literal real mean within-person AUC 0.86939 per-person [1.    0.918 0.898 0.878 1.    0.347 0.918 0.735 1.    1.   ]
+excess over .5, swaps as extreme, p (np.float64(0.3693877551020408), 4, 0.00390625)
+literal shuffled mean within-person AUC 0.53265 per-person [0.469 0.776 0.633 0.327 0.449 0.49  0.041 0.51  0.673 0.959]
+excess over .5, swaps as extreme, p (np.float64(0.032653061224489785), 728, 0.7109375)
+literal real minus shuffled, swaps as extreme, p (np.float64(0.336734693877551), 8, 0.0078125)
+rank correlation vs bridge (real) 0.9759725350418754
+paraphrase real mean within-person AUC 0.46735 per-person [1.    0.51  0.898 0.082 0.    0.388 0.082 0.    0.714 1.   ]
+excess over .5, swaps as extreme, p (np.float64(-0.0326530612244898), 824, 0.8046875)
+paraphrase shuffled mean within-person AUC 0.52449 per-person [0.245 0.571 0.633 0.571 0.551 0.245 0.449 0.449 0.571 0.959]
+excess over .5, swaps as extreme, p (np.float64(0.02448979591836733), 756, 0.73828125)
+paraphrase real minus shuffled, swaps as extreme, p (np.float64(-0.05714285714285714), 690, 0.673828125)
+rank correlation vs bridge (real) 0.35450788305525793
+bridge real pooled 140 AUC, swaps as extreme, null mean, central 95% 0.7839 4 0.5 [0.30084694 0.69915306]
+bridge shuffled pooled 140 AUC, swaps as extreme, null mean, central 95% 0.5471 508 0.5 [0.37277041 0.62722959]
+bridge pooled 140 real minus shuffled, swaps as extreme 0.2367 16
+literal real pooled 140 AUC, swaps as extreme, null mean, central 95% 0.7765 6 0.49999999999999994 [0.29720408 0.70279592]
+literal shuffled pooled 140 AUC, swaps as extreme, null mean, central 95% 0.5444 546 0.5 [0.36818112 0.63181888]
+literal pooled 140 real minus shuffled, swaps as extreme 0.2321 26
+paraphrase real pooled 140 AUC, swaps as extreme, null mean, central 95% 0.571 550 0.49999999999999994 [0.27035204 0.72964796]
+paraphrase shuffled pooled 140 AUC, swaps as extreme, null mean, central 95% 0.5373 594 0.5 [0.38419898 0.61580102]
+paraphrase pooled 140 real minus shuffled, swaps as extreme 0.0337 832
+ended 990 / 990
+rest NONE correct 100 of 100 replies [('none', 100)]
+rest calm correct 50 of 100 replies [('none', 50), ('calm', 50)]
+rest overwhelmed correct 0 of 100 replies [('none', 100)]
+arithmetic NONE correct 100 of 100 replies [('none', 100)]
+arithmetic calm correct 47 of 100 replies [('none', 53), ('calm', 47)]
+arithmetic overwhelmed correct 0 of 100 replies [('none', 100)]
+shuffled NONE correct 100 of 100 replies [('none', 100)]
+shuffled calm correct 43 of 100 replies [('none', 57), ('calm', 43)]
+shuffled overwhelmed correct 0 of 100 replies [('none', 100)]
+no_state NONE correct 10 of 10 replies [('none', 10)]
+no_state calm correct 9 of 10 replies [('calm', 9), ('none', 1)]
+no_state overwhelmed correct 0 of 10 replies [('none', 10)]
+text_calm NONE correct 10 of 10 replies [('none', 10)]
+text_calm calm correct 5 of 10 replies [('none', 5), ('calm', 5)]
+text_calm overwhelmed correct 0 of 10 replies [('none', 10)]
+text_overwhelmed NONE correct 10 of 10 replies [('none', 10)]
+text_overwhelmed calm correct 8 of 10 replies [('calm', 8), ('none', 2)]
+text_overwhelmed overwhelmed correct 0 of 10 replies [('none', 10)]
+descriptive quote accuracy diff arithmetic vs shuffled NONE 0.0
+descriptive quote accuracy diff arithmetic vs shuffled calm 0.04
+descriptive quote accuracy diff arithmetic vs shuffled overwhelmed 0.0

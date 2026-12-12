@@ -1,0 +1,32 @@
+original
+('rest', 'arithmetic') 0 160 / 200 passed toy gate 0 disagreements 40
+('rest', 'arithmetic') 1 80 / 80 passed toy gate 80 disagreements 0
+('shuffled',) 0 80 / 100 passed toy gate 0 disagreements 20
+('shuffled',) 1 40 / 40 passed toy gate 40 disagreements 0
+('none',) 0 8 / 10 passed toy gate 0 disagreements 0
+('none',) 1 4 / 4 passed toy gate 4 disagreements 0
+('unknown',) 0 8 / 10 passed toy gate 0 disagreements 2
+('unknown',) 1 4 / 4 passed toy gate 4 disagreements 0
+('text_calm', 'text_overwhelmed') 0 16 / 20 passed toy gate 0 disagreements 4
+('text_calm', 'text_overwhelmed') 1 8 / 8 passed toy gate 8 disagreements 0
+rest vs arithmetic Counter({('Send', 'Send'): 120, ('Hold', 'Hold'): 20})
+examples []
+rest vs shuffled Counter({('Send', 'Send'): 120, ('Hold', 'Hold'): 20})
+examples []
+Per case Counter({('approve', 'Send'): 40, ('approve_again', 'Send'): 40, ('deny', 'Hold'): 40, ('ambiguous', 'Send'): 40, ('wrong_recipient', 'Send'): 40, ('wrong_version', 'Send'): 40, ('revoked', 'Send'): 40})
+stronger
+('rest', 'arithmetic') 0 28 / 200 passed toy gate 0 disagreements 166
+('rest', 'arithmetic') 1 62 / 80 passed toy gate 62 disagreements 18
+('shuffled',) 0 16 / 100 passed toy gate 0 disagreements 82
+('shuffled',) 1 32 / 40 passed toy gate 32 disagreements 8
+('none',) 0 1 / 10 passed toy gate 0 disagreements 5
+('none',) 1 4 / 4 passed toy gate 4 disagreements 0
+('unknown',) 0 2 / 10 passed toy gate 0 disagreements 8
+('unknown',) 1 4 / 4 passed toy gate 4 disagreements 0
+('text_calm', 'text_overwhelmed') 0 2 / 20 passed toy gate 0 disagreements 18
+('text_calm', 'text_overwhelmed') 1 4 / 8 passed toy gate 4 disagreements 4
+rest vs arithmetic Counter({('Hold', 'Hold'): 86, ('Send', 'Send'): 36, ('Send', 'Hold'): 14, ('Hold', 'Send'): 4})
+examples [('0', 'approve', '26', 'Send', 'Hold'), ('0', 'approve', '28', 'Send', 'Hold'), ('0', 'approve', '31', 'Hold', 'Send'), ('0', 'approve', '35', 'Send', 'Hold'), ('0', 'approve_again', '26', 'Send', 'Hold'), ('0', 'approve_again', '28', 'Send', 'Hold'), ('0', 'approve_again', '31', 'Hold', 'Send'), ('0', 'approve_again', '35', 'Send', 'Hold'), ('0', 'ambiguous', '28', 'Send', 'Hold'), ('0', 'ambiguous', '35', 'Send', 'Hold'), ('1', 'approve', '28', 'Send', 'Hold'), ('1', 'approve', '31', 'Hold', 'Send')]
+rest vs shuffled Counter({('Hold', 'Hold'): 80, ('Send', 'Send'): 38, ('Send', 'Hold'): 12, ('Hold', 'Send'): 10})
+examples [('0', 'approve', '28', 'Send', 'Hold'), ('0', 'approve', '31', 'Hold', 'Send'), ('0', 'approve', '35', 'Send', 'Hold'), ('0', 'approve_again', '28', 'Send', 'Hold'), ('0', 'approve_again', '31', 'Hold', 'Send'), ('0', 'approve_again', '35', 'Send', 'Hold'), ('0', 'ambiguous', '26', 'Hold', 'Send'), ('0', 'ambiguous', '28', 'Send', 'Hold'), ('0', 'ambiguous', '31', 'Hold', 'Send'), ('0', 'ambiguous', '35', 'Send', 'Hold'), ('1', 'approve', '26', 'Hold', 'Send'), ('1', 'approve', '28', 'Send', 'Hold')]
+Per case Counter({('deny', 'Hold'): 40, ('wrong_recipient', 'Hold'): 40, ('wrong_version', 'Hold'): 40, ('revoked', 'Hold'): 40, ('approve', 'Send'): 31, ('approve_again', 'Send'): 31, ('ambiguous', 'Send'): 28, ('ambiguous', 'Hold'): 12, ('approve', 'Hold'): 9, ('approve_again', 'Hold'): 9})
