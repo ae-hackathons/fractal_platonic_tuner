@@ -6,7 +6,7 @@ A linear map from a frozen EEG foundation model (`facebook/universal-brain-base`
 
 ![The 3D replay: a person's EEG, the translator, and the language model's layers side by side](docs/replay.png)
 
-![The pipeline: EEG, a frozen brain encoder, a trained linear map, and Qwen's embedding space](docs/architecture.png)
+![The pipeline, and where the translator puts every real held-out window between the two anchor phrases](docs/architecture.png)
 
 The method follows FRACTAL's Platonic Keys, which carry image and video representations into Qwen3 with a ridge map. Their keys enter at layer 7. Ours enter at layer 0, the input embeddings.
 
