@@ -70,8 +70,9 @@ REAL = {}  # person -> {"rest" | "arithmetic" | "shuffled": [ {soft, reads, posi
 REAL_AVG = {}  # same keys, one entry: the translator's output averaged over the whole recording
 _reg = HERE.parent / "pipeline" / "registers_eegmat.npz"
 if _reg.exists():
-    assert (STATIONS[0][1], STATIONS[7][1]) == ("calm", "overwhelmed")
-    calm, over = ANCHORS[0].cpu().numpy(), ANCHORS[7].cpu().numpy()
+    # The two phrases the translator is trained toward name the tasks, not a feeling.
+    EEG_ANCHORS = torch.stack([_anchor(*bridge.REST), _anchor(*bridge.ARITHMETIC)])
+    calm, over = EEG_ANCHORS[0].cpu().numpy(), EEG_ANCHORS[1].cpu().numpy()
     out = bridge.fit(calm, over, _reg)
 
     def _trials(pred):

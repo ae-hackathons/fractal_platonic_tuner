@@ -56,7 +56,7 @@ def summarize(data, verbose=True):
         for inst in ("on", "off"):
             pooled = [r for c in ("rest", "arithmetic", "shuffled") for r in data[c, inst]]
             for metric in ("adaptation_phrases", "reading_grade"):
-                groups = {w: [r[metric] for r in pooled if r["reads"] == w] for w in ("calm confident", "overwhelmed confused")}
+                groups = {w: [r[metric] for r in pooled if r["reads"] == w] for w in ("resting quietly", "calculating mentally")}
                 print(f"  instruction {inst}, {metric}: " + ", ".join(f"read as {w} {np.mean(v):.2f} (n={len(v)})" for w, v in groups.items()))
     return res
 

@@ -8,7 +8,7 @@ Writes mindbridge_tokens.npz:
   kinds (3,)                   rest, arithmetic, shuffled
   eeg_tokens (10, 3, 4, 1024)  the translator's output averaged over each whole recording
   eeg_reads (10, 3)            the real words nearest to the two state tokens
-  eeg_position (10, 3)         0 = the calm phrase, 1 = the overwhelmed phrase
+  eeg_position (10, 3)         0 = the rest phrase, 1 = the arithmetic phrase
 
 Run from the repo root:  .venv/bin/python pipeline/export_tokens.py
 """

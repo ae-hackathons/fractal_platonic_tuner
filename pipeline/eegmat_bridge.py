@@ -2,7 +2,8 @@
 
 Split by person: the first 26 people (Subject00 to Subject25) train it, the last 10
 (Subject26 to Subject35) are never seen in training. Rest windows are paired with
-" User is calm confident" and arithmetic windows with " User is overwhelmed confused".
+" User is resting quietly" and arithmetic windows with " User is calculating mentally".
+The phrases name the two tasks. They do not claim how anyone felt.
 A second translator is trained on the same windows with the labels scrambled (control).
 
 Run this file to print how well each translator tells rest from arithmetic on the
@@ -13,7 +14,7 @@ import numpy as np
 from sklearn.linear_model import Ridge
 
 TRAIN_PEOPLE, TEST_PEOPLE = list(range(0, 26)), list(range(26, 36))
-CALM, OVERWHELMED = " User is calm confident", " User is overwhelmed confused"
+REST, ARITHMETIC = ("resting", "quietly"), ("calculating", "mentally")  # used as " User is <a> <b>"
 ALPHA = 10.0
 
 REGISTERS = Path(__file__).parent / "registers_eegmat.npz"
@@ -40,7 +41,7 @@ def fit(calm_vecs, over_vecs, path=REGISTERS):
                 subject=subject[test], task=task[test], start=start[test])
 
 def position(pred, calm_vecs, over_vecs):
-    """Where each prediction sits on the line from the calm phrase (0) to the overwhelmed
+    """Where each prediction sits on the line from the rest phrase (0) to the arithmetic
     phrase (1), using the two words that differ between the phrases."""
     a, b = calm_vecs[2:].ravel(), over_vecs[2:].ravel()
     return (pred[:, 2:].reshape(len(pred), -1) - a) @ (b - a) / ((b - a) @ (b - a))
@@ -58,7 +59,7 @@ if __name__ == "__main__":
         print(f"{name:9s} translator: rest-vs-arithmetic AUC {roc_auc_score(y, p):.3f} (0.5 = guessing) | "
               f"per person median {np.median(per):.2f}, above chance {sum(a > 0.5 for a in per)}/10 | "
               f"mean position rest {p[~y].mean():.2f}, arithmetic {p[y].mean():.2f} | "
-              f"windows called overwhelmed: rest {np.mean(p[~y] > 0.5):.0%}, arithmetic {np.mean(p[y] > 0.5):.0%}")
+              f"windows on the arithmetic side: rest {np.mean(p[~y] > 0.5):.0%}, arithmetic {np.mean(p[y] > 0.5):.0%}")
     X, subject, task, _ = load(); tr, te = np.isin(subject, TRAIN_PEOPLE), np.isin(subject, TEST_PEOPLE)
     hard = task[tr] == "arithmetic"; w = np.where(hard, 0.5 / hard.sum(), 0.5 / (~hard).sum()) * len(hard)
     rng = np.random.default_rng(0); null = []

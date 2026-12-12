@@ -201,10 +201,10 @@ with controls:
         soft, reads, pos = T["eeg_tokens"][i, j], str(T["eeg_reads"][i, j]), float(T["eeg_position"][i, j])
         label = f"Real EEG, subject {person}, {KIND_LABELS[kind].lower()}, reads as {reads}"
         st.markdown(f"To the model this recording reads as **{reads}**.")
-        st.progress(min(max(pos, 0.0), 1.0), text=f"{pos:.2f} on the line from calm (0) to overwhelmed (1)")
+        st.progress(min(max(pos, 0.0), 1.0), text=f"{pos:.2f} on the line from \"resting quietly\" (0) to \"calculating mentally\" (1)")
         st.caption({
-            "rest": "This person sitting at rest. The translator was trained on 26 other people to turn rest into \"calm confident\".",
-            "arithmetic": "This person doing mental subtraction. The translator was trained on 26 other people to turn it into \"overwhelmed confused\".",
+            "rest": "This person sitting at rest. The translator was trained on 26 other people to turn rest into \"resting quietly\".",
+            "arithmetic": "This person doing mental subtraction. The translator was trained on 26 other people to turn it into \"calculating mentally\".",
             "shuffled": "The same arithmetic recording through a translator trained on scrambled labels. If replies here look "
                         "like the Arithmetic ones, the brain signal is not what is driving them.",
         }[kind] + " Each recording is averaged over its whole length.")
