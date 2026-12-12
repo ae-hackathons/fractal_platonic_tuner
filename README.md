@@ -4,9 +4,9 @@ A linear map from a frozen EEG foundation model (`facebook/universal-brain-base`
 
 **[Interactive 3D replay](https://ae-hackathons.github.io/fractal_platonic_tuner/)** | **[Live chat demo](https://mindbridge-production-43a5d63f.up.railway.app)** | **[Write-up](lesswrong_draft.md)**
 
-![The 3D replay: a person's EEG, the translator, and the language model's layers side by side](docs/replay.png)
+![The replay's opening slide, with the question the project asks and the alignment question behind it](docs/replay.png)
 
-![The pipeline, and where the translator puts every real held-out window between the two anchor phrases](docs/architecture.png)
+![The pipeline: EEG, a frozen brain encoder, the trained Ridge W, and four soft tokens written into Qwen3's input embeddings](docs/architecture.png)
 
 The method follows FRACTAL's Platonic Keys, which carry image and video representations into Qwen3 with a ridge map. Their keys enter at layer 7. Ours enter at layer 0, the input embeddings.
 
