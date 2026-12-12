@@ -6,8 +6,9 @@ Split by person: the first 26 people (Subject00 to Subject25) train it, the last
 A second translator is trained on the same windows with the labels scrambled (control).
 
 Run this file to print how well each translator tells rest from arithmetic on the
-10 unseen people:   .venv/bin/python eegmat_bridge.py
+10 unseen people:   .venv/bin/python pipeline/eegmat_bridge.py
 """
+from pathlib import Path
 import numpy as np
 from sklearn.linear_model import Ridge
 
@@ -15,11 +16,13 @@ TRAIN_PEOPLE, TEST_PEOPLE = list(range(0, 26)), list(range(26, 36))
 CALM, OVERWHELMED = " User is calm confident", " User is overwhelmed confused"
 ALPHA = 10.0
 
-def load(path="registers_eegmat.npz"):
+REGISTERS = Path(__file__).parent / "registers_eegmat.npz"
+
+def load(path=REGISTERS):
     d = np.load(path)
     return d["X"].reshape(len(d["X"]), -1), d["subject"], d["task"], d["start"]
 
-def fit(calm_vecs, over_vecs, path="registers_eegmat.npz"):
+def fit(calm_vecs, over_vecs, path=REGISTERS):
     """calm_vecs / over_vecs: (4, dim) word vectors of the two phrases.
     Returns per-window predictions for the unseen people from the real and the
     scrambled-label translator, each (windows, 4, dim), plus the window labels."""

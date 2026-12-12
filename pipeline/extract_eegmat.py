@@ -3,7 +3,7 @@
 36 people, 19-channel 10-20 EEG. SubjectNN_1.edf is rest (about 3 minutes),
 SubjectNN_2.edf is mental arithmetic (about 1 minute). Every recording is cut into
 back-to-back 8 s windows and each window becomes 4 register tokens of 768 numbers.
-Saves registers_eegmat.npz.   Run: .venv/bin/python extract_eegmat.py
+Saves pipeline/registers_eegmat.npz.   Run from the repo root: .venv/bin/python pipeline/extract_eegmat.py
 """
 import glob, os
 import mne, numpy as np, torch
@@ -32,5 +32,5 @@ for path in sorted(glob.glob("data/eegmat/Subject*_*.edf")):
     X.append(regs); subject += [sid] * len(starts); task += [kind] * len(starts); start += starts
     print(name, kind, f"{raw.times[-1]:.0f}s", len(starts), "windows", flush=True)
 
-np.savez("registers_eegmat.npz", X=np.concatenate(X), subject=np.array(subject), task=np.array(task), start=np.array(start))
+np.savez("pipeline/registers_eegmat.npz", X=np.concatenate(X), subject=np.array(subject), task=np.array(task), start=np.array(start))
 print("saved", np.concatenate(X).shape)

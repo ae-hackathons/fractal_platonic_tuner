@@ -40,8 +40,9 @@ Open `docs/index.html` in any browser.
 ## Repository map
 
 - `docs/index.html`: self-contained 3D brain-to-LLM replay for all 10 held-out subjects
-- `eegmat_bridge.py`: ridge regression bridge (trained on 26 subjects, tested on 10) and scrambled control
-- `eval_eeg.py`: 700-reply evaluation harness across rest, arithmetic and scrambled controls
+- `pipeline/eegmat_bridge.py`: ridge regression bridge (trained on 26 subjects, tested on 10) and scrambled control
+- `pipeline/eval_eeg.py`: 700-reply evaluation harness across rest, arithmetic and scrambled controls
+- `results/`: every generated reply and the summary plots
 - `streamlit_app.py`, `radio/server.py`: interactive chat UIs (Streamlit for Railway, the original state radio for local use)
 - `audit.py`: rechecks file hashes and recomputes the main counts from saved outputs
 - `analysis/`: wording sensitivity probes, calibration checks and saved reply archives

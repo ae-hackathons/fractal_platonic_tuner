@@ -5,9 +5,9 @@ into four "soft tokens" (a blend of the two nearest stations' word vectors) and 
 the system prompt where the brain translator's output would go.
 
 A second band plays real EEG from PhysioNet EEGMAT: the rest and mental-arithmetic
-recordings of 10 people the translator never trained on (see eegmat_bridge.py), plus the
+recordings of 10 people the translator never trained on (see pipeline/eegmat_bridge.py), plus the
 same arithmetic recording through a scrambled-label translator as a control.
-It needs registers_eegmat.npz from extract_eegmat.py.
+It needs pipeline/registers_eegmat.npz from pipeline/extract_eegmat.py.
 
 Run:  .venv/bin/python radio/server.py     then open http://127.0.0.1:4911
 """
@@ -63,12 +63,12 @@ def reads_as(s: torch.Tensor) -> str:
     return " ".join(tok.decode([i]).strip() for i in ids)
 
 # ---------- real band: EEG from 10 people the translator never trained on ----------
-sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent / "pipeline"))
 import eegmat_bridge as bridge
 
 REAL = {}  # person -> {"rest" | "arithmetic" | "shuffled": [ {soft, reads, position} per 8 s window ]}
 REAL_AVG = {}  # same keys, one entry: the translator's output averaged over the whole recording
-_reg = HERE.parent / "registers_eegmat.npz"
+_reg = HERE.parent / "pipeline" / "registers_eegmat.npz"
 if _reg.exists():
     assert (STATIONS[0][1], STATIONS[7][1]) == ("calm", "overwhelmed")
     calm, over = ANCHORS[0].cpu().numpy(), ANCHORS[7].cpu().numpy()

@@ -10,7 +10,7 @@ Writes mindbridge_tokens.npz:
   eeg_reads (10, 3)            the real words nearest to the two state tokens
   eeg_position (10, 3)         0 = the calm phrase, 1 = the overwhelmed phrase
 
-Run:  .venv/bin/python export_tokens.py
+Run from the repo root:  .venv/bin/python pipeline/export_tokens.py
 """
 import sys
 import numpy as np

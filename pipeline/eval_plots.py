@@ -110,4 +110,4 @@ def draw(csv_path, paths, source="one 8 second window per recording"):
     print("\nwrote", *paths)
 
 if __name__ == "__main__":
-    draw("eval_eeg.csv", ("eval_adaptation.png", "eval_reading_grade.png"))
+    draw("results/eval_eeg.csv", ("results/eval_adaptation.png", "results/eval_reading_grade.png"))

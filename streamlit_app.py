@@ -7,7 +7,7 @@ Two sources for the state:
                    rest and mental-arithmetic recordings, plus the same arithmetic recording
                    through a translator trained on scrambled labels (control).
 
-All soft tokens are precomputed in mindbridge_tokens.npz (see export_tokens.py), so this app
+All soft tokens are precomputed in mindbridge_tokens.npz (see pipeline/export_tokens.py), so this app
 needs neither the brain model nor the EEG recordings.
 
 Run:  streamlit run streamlit_app.py

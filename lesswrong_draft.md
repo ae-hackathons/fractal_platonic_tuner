@@ -83,7 +83,7 @@ Note that the model says the user "mentioned" being overwhelmed. Nobody mentione
 
 Now compare by condition, which is the test that matters: does real arithmetic EEG change the replies more than the same EEG through a scrambled translator?
 
-![Simplifying phrases per reply](eval_adaptation_avg.png)
+![Simplifying phrases per reply](results/eval_adaptation_avg.png)
 
 **Simplifying phrases per reply.**
 
@@ -96,7 +96,7 @@ Now compare by condition, which is the test that matters: does real arithmetic E
 | Arithmetic minus rest | 0.30 [−0.30, 0.88] | 0.37 [0.02, 0.74] |
 | Arithmetic minus control | 0.16 [−0.14, 0.54] | 0.25 [−0.05, 0.55] |
 
-![Reading level of replies](eval_reading_grade_avg.png)
+![Reading level of replies](results/eval_reading_grade_avg.png)
 
 **Reading grade of the reply.**
 
