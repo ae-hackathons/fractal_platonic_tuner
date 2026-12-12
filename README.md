@@ -18,7 +18,7 @@ The method follows FRACTAL's Platonic Keys, which carry image and video represen
 |---|---|---|
 | Does linear EEG decoding generalize to unseen brains? | **0.804 AUC** vs. 0.544 shuffled (beats 200 of 200 permutations) | **Works** |
 | Does Qwen3-0.6B react when the soft tokens land clearly? | About 3x the simplifying phrases (1.51 vs. 0.46 per reply), even with adaptation instructions off | **Works** |
-| Does end-to-end free-form steering beat the scrambled control? | Simplifying phrases +0.16 [−0.14, +0.54]; reading grade −0.45 [−1.00, +0.01] | **Null at N=10** |
+| Does end-to-end free-form steering beat the scrambled control? | Not yet rated by people or an LLM judge | **Open** |
 | Do frozen soft tokens encode semantics or lexical cues? | **0.87 to 0.90 AUC** on the exact training words, **0.47 AUC** (chance) on synonyms | **Brittle lexical matching** |
 
 **Why this matters for alignment:** Because binary EEG labels map to two fixed text anchors, the bridge is mathematically a 1D fader (`a + s(b - a)`): only one number per recording reaches the model. The synonym collapse shows that a frozen small LLM treats linearly interpolated soft tokens as surface-level lexical triggers rather than an abstract user state.
