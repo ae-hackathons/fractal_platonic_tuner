@@ -2,7 +2,7 @@
 
 A linear map from a frozen EEG foundation model (`facebook/universal-brain-base`) into a frozen LLM's system prompt (`Qwen/Qwen3-0.6B`), with zero fine-tuning on either model.
 
-**[Interactive 3D replay](docs/index.html)** (download the file and open it in a browser) | **[Live chat demo](https://mindbridge-production-43a5d63f.up.railway.app)** | **[Write-up](lesswrong_draft.md)**
+**[Interactive 3D replay](https://ae-hackathons.github.io/fractal_platonic_tuner/)** | **[Live chat demo](https://mindbridge-production-43a5d63f.up.railway.app)** | **[Write-up](lesswrong_draft.md)**
 
 ![The 3D replay: a person's EEG, the translator, and the language model's layers side by side](docs/replay.png)
 
