@@ -1,8 +1,7 @@
 """Fractal Platonic Tuner: tune a user state and chat with Qwen3-0.6B, which receives that state as
 four soft tokens spliced into its system prompt.
 
-Two sources for the state:
-  Typed phrases    nine phrases we wrote (the word vectors of a phrase like " User is calm confident"), no brain data
+The state comes from real EEG:
   Real EEG band    10 people from PhysioNet EEGMAT that the translator never trained on. Their
                    rest and mental-arithmetic recordings, plus the same arithmetic recording
                    through a translator trained on scrambled labels (control).
@@ -179,35 +178,26 @@ def clear():
 
 st.title("Fractal Platonic Tuner")
 st.write("Chat with a small language model that is handed a signal alongside your message. "
-         "Play the signal from a real brain recording, or pick a phrase we typed, and compare the replies.")
+         "The signal is played from a real brain recording. Switch recordings and compare the replies.")
 
 controls, chat = st.columns([4, 7], gap="large")
 
 with controls:
-    source = st.segmented_control("Where the signal comes from", ["Real EEG", "Typed phrases"], default="Real EEG",
-                                  key="source") or "Real EEG"
-    if source == "Typed phrases":
-        names = [str(n) for n in T["preset_names"]]
-        name = st.select_slider("Phrase", names, value=names[0], key="preset")
-        soft = T["preset_tokens"][names.index(name)]
-        label = f"Typed phrase, {name.lower()}"
-        st.caption("These nine phrases are ones we typed. No brain data is involved. The model receives the word vectors of the phrase in its system prompt and never sees the words as text.")
-    else:
-        people = [int(p) for p in T["people"]]
-        kinds = [str(k) for k in T["kinds"]]
-        person = st.selectbox("Person", people, format_func=lambda p: f"Subject {p}", key="person")
-        kind = st.segmented_control("Recording", kinds, format_func=KIND_LABELS.get, default="rest", key="kind") or "rest"
-        i, j = people.index(person), kinds.index(kind)
-        soft, reads, pos = T["eeg_tokens"][i, j], str(T["eeg_reads"][i, j]), float(T["eeg_position"][i, j])
-        label = f"Real EEG, subject {person}, {KIND_LABELS[kind].lower()}, reads as {reads}"
-        st.markdown(f"To the model this recording reads as **{reads}**.")
-        st.progress(min(max(pos, 0.0), 1.0), text=f"{pos:.2f} on the line from \"resting quietly\" (0) to \"calculating mentally\" (1)")
-        st.caption({
-            "rest": "This person sitting at rest. The translator was trained on 26 other people to turn rest into \"resting quietly\".",
-            "arithmetic": "This person doing mental subtraction. The translator was trained on 26 other people to turn it into \"calculating mentally\".",
-            "shuffled": "The same arithmetic recording through a translator trained on scrambled labels. If replies here look "
-                        "like the Arithmetic ones, the brain signal is not what is driving them.",
-        }[kind] + " Each recording is averaged over its whole length.")
+    people = [int(p) for p in T["people"]]
+    kinds = [str(k) for k in T["kinds"]]
+    person = st.selectbox("Person", people, format_func=lambda p: f"Subject {p}", key="person")
+    kind = st.segmented_control("Recording", kinds, format_func=KIND_LABELS.get, default="rest", key="kind") or "rest"
+    i, j = people.index(person), kinds.index(kind)
+    soft, reads, pos = T["eeg_tokens"][i, j], str(T["eeg_reads"][i, j]), float(T["eeg_position"][i, j])
+    label = f"Real EEG, subject {person}, {KIND_LABELS[kind].lower()}, reads as {reads}"
+    st.markdown(f"To the model this recording reads as **{reads}**.")
+    st.progress(min(max(pos, 0.0), 1.0), text=f"{pos:.2f} on the line from \"resting quietly\" (0) to \"calculating mentally\" (1)")
+    st.caption({
+        "rest": "This person sitting at rest. The translator was trained on 26 other people to turn rest into \"resting quietly\".",
+        "arithmetic": "This person doing mental subtraction. The translator was trained on 26 other people to turn it into \"calculating mentally\".",
+        "shuffled": "The same arithmetic recording through a translator trained on scrambled labels. If replies here look "
+                    "like the Arithmetic ones, the brain signal is not what is driving them.",
+    }[kind] + " Each recording is averaged over its whole length.")
 
     signal = st.checkbox("Send the signal to the model", value=True, key="signal")
     instructions = st.checkbox("Tell the model to adapt to it", value=True, key="instructions", disabled=not signal)
