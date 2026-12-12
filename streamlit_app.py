@@ -29,6 +29,22 @@ STARTERS = ["Explain how backpropagation works.", "I have an exam tomorrow and I
 
 st.set_page_config(page_title="Fractal Platonic Tuner", layout="wide")
 
+# Glass edges for the controls, the same recipe as the explainer in docs/. Values adapted from Solid Glass
+# (github.com/deeplethe/solid-glass, MIT), which is a React kit and cannot be loaded into Streamlit directly.
+st.html("""<style>
+:root { --rim: oklch(1 0 0 / 16%); --inner: oklch(1 0 0 / 4%); --edge: oklch(1 0 0 / 6%); --shade: oklch(0 0 0 / 60%); --contact: oklch(0 0 0 / 10%);
+  --pane: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--inner), 0 0 0 1px var(--edge), 0 1px 2px var(--contact), 0 12px 32px -14px var(--shade);
+  --control: inset 0 1px 0 oklch(1 0 0 / 11%), 0 0 0 1px var(--edge), 0 1px 2px var(--contact); }
+.stButton button, [data-testid="stExpander"] details, [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+  background: oklch(1 0 0 / 7%); border-color: transparent; box-shadow: var(--control); }
+.stButton button:hover:not(:disabled) { background: oklch(1 0 0 / 11%); border-color: transparent; color: inherit; }
+.stButton button:active:not(:disabled) { background: oklch(1 0 0 / 5%); transform: translateY(1px); color: inherit; }
+.stButton button:disabled { background: oklch(1 0 0 / 3%); box-shadow: 0 0 0 1px var(--edge); }
+.stButton button:focus-visible { outline: 2px solid oklch(1 0 0 / 40%); outline-offset: 2px; }
+[data-testid="stChatInput"] > div, [data-testid="stChatMessage"] { background: oklch(1 0 0 / 4.5%); border-color: transparent; box-shadow: var(--pane); }
+[data-testid="stChatMessage"] { padding: 16px; }
+</style>""")
+
 
 def cpu_budget():
     """Cores this container may really use. Hosts often show every core of the machine while
