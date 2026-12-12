@@ -2,7 +2,7 @@
 four soft tokens spliced into its system prompt.
 
 Two sources for the state:
-  Preset dial      nine named states (the word vectors of a phrase like " User is calm confident")
+  Typed phrases    nine phrases we wrote (the word vectors of a phrase like " User is calm confident"), no brain data
   Real EEG band    10 people from PhysioNet EEGMAT that the translator never trained on. Their
                    rest and mental-arithmetic recordings, plus the same arithmetic recording
                    through a translator trained on scrambled labels (control).
@@ -178,20 +178,20 @@ def clear():
     st.session_state.pending = False
 
 st.title("Fractal Platonic Tuner")
-st.write("Chat with a small language model that is handed your state of mind alongside your message. "
-         "Pick the state from a dial of presets, or play it from a real brain recording, and compare how the replies change.")
+st.write("Chat with a small language model that is handed a signal alongside your message. "
+         "Play the signal from a real brain recording, or pick a phrase we typed, and compare the replies.")
 
 controls, chat = st.columns([4, 7], gap="large")
 
 with controls:
-    source = st.segmented_control("Where the state comes from", ["Preset dial", "Real EEG band"], default="Preset dial",
-                                  key="source") or "Preset dial"
-    if source == "Preset dial":
+    source = st.segmented_control("Where the signal comes from", ["Real EEG", "Typed phrases"], default="Real EEG",
+                                  key="source") or "Real EEG"
+    if source == "Typed phrases":
         names = [str(n) for n in T["preset_names"]]
-        name = st.select_slider("State", names, value=names[0], key="preset")
+        name = st.select_slider("Phrase", names, value=names[0], key="preset")
         soft = T["preset_tokens"][names.index(name)]
-        label = f"Preset, {name.lower()}"
-        st.caption("The model receives the word vectors of this phrase in its system prompt. It never sees the words as text.")
+        label = f"Typed phrase, {name.lower()}"
+        st.caption("These nine phrases are ones we typed. No brain data is involved. The model receives the word vectors of the phrase in its system prompt and never sees the words as text.")
     else:
         people = [int(p) for p in T["people"]]
         kinds = [str(k) for k in T["kinds"]]
@@ -209,7 +209,7 @@ with controls:
                         "like the Arithmetic ones, the brain signal is not what is driving them.",
         }[kind] + " Each recording is averaged over its whole length.")
 
-    signal = st.checkbox("Send the state to the model", value=True, key="signal")
+    signal = st.checkbox("Send the signal to the model", value=True, key="signal")
     instructions = st.checkbox("Tell the model to adapt to it", value=True, key="instructions", disabled=not signal)
     if not signal:
         setting = "No state sent"
