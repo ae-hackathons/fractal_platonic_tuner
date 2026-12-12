@@ -43,6 +43,15 @@ st.html("""<style>
 .stButton button:focus-visible { outline: 2px solid oklch(1 0 0 / 40%); outline-offset: 2px; }
 [data-testid="stChatInput"] > div, [data-testid="stChatMessage"] { background: oklch(1 0 0 / 4.5%); border-color: transparent; box-shadow: var(--pane); }
 [data-testid="stChatMessage"] { padding: 16px; }
+/* the two switches read as tabs: a dark track, and the chosen one is a brighter raised pane */
+[data-testid="stButtonGroup"] [role="radiogroup"] { display: inline-flex; gap: 4px; padding: 4px; background: oklch(0 0 0 / 45%); border-radius: 14px;
+  box-shadow: inset 0 1px 0 oklch(0 0 0 / 50%), inset 0 0 0 1px oklch(1 0 0 / 9%); }
+button[data-variant="segmented_control"] { min-height: 36px; padding: 0 14px; border: 0 !important; border-radius: 10px !important; background: transparent !important; color: oklch(0.72 0 0) !important; }
+button[data-variant="segmented_control"]:hover { background: oklch(1 0 0 / 7%) !important; color: oklch(0.985 0 0) !important; }
+button[data-variant="segmented_control"][aria-checked="true"] { background: oklch(1 0 0 / 20%) !important; color: oklch(0.985 0 0) !important;
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 32%), 0 0 0 1px oklch(1 0 0 / 12%), 0 2px 6px oklch(0 0 0 / 45%); }
+button[data-variant="segmented_control"][aria-checked="true"] p { font-weight: 600; }
+button[data-variant="segmented_control"]:focus-visible { outline: 2px solid oklch(1 0 0 / 40%); outline-offset: 2px; }
 </style>""")
 
 
