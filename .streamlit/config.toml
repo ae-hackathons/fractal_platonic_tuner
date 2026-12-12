@@ -3,3 +3,25 @@ gatherUsageStats = false
 
 [server]
 headless = true
+enableStaticServing = true
+
+# Matches the explainer in docs/: near-black page, the same orange accent, Geist.
+[theme]
+base = "dark"
+primaryColor = "#f08a4b"
+backgroundColor = "#080808"
+secondaryBackgroundColor = "#1a1a1a"
+textColor = "#fafafa"
+borderColor = "#2a2a2a"
+font = "Geist, system-ui, sans-serif"
+baseRadius = "12px"
+buttonRadius = "12px"
+
+[[theme.fontFaces]]
+family = "Geist"
+url = "app/static/geist-latin-wght-normal.woff2"
+weight = "100 900"
+style = "normal"
+
+[client]
+toolbarMode = "minimal"

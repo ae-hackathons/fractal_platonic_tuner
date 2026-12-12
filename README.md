@@ -2,11 +2,13 @@
 
 A linear map from a frozen EEG foundation model (`facebook/universal-brain-base`) into a frozen LLM's system prompt (`Qwen/Qwen3-0.6B`), with zero fine-tuning on either model.
 
-**[Interactive 3D replay](https://ae-hackathons.github.io/fractal_platonic_tuner/)** | **[Live chat demo](https://mindbridge-production-43a5d63f.up.railway.app)** | **[Write-up](lesswrong_draft.md)**
+**[Interactive 3D replay](https://ae-hackathons.github.io/fractal_platonic_tuner/fractal-platonic-tuner.html)** | **[Live chat demo](https://fractal-platonic-tuner.up.railway.app)** | **[Write-up](lesswrong_draft.md)**
 
 ![The replay's opening slide, with the question the project asks and the alignment question behind it](docs/replay.png)
 
 ![The pipeline: EEG, a frozen brain encoder, the trained Ridge W, and four soft tokens written into Qwen3's input embeddings](docs/architecture.png)
+
+![The live chat demo: pick a preset state or a real EEG recording, type a prompt, and compare the replies](docs/chat.png)
 
 The method follows FRACTAL's Platonic Keys, which carry image and video representations into Qwen3 with a ridge map. Their keys enter at layer 7. Ours enter at layer 0, the input embeddings.
 
@@ -39,11 +41,11 @@ streamlit run streamlit_app.py
 ```
 
 **Open the 3D replay offline:**
-Open `docs/index.html` in any browser.
+Open `docs/fractal-platonic-tuner.html` in any browser.
 
 ## Repository map
 
-- `docs/index.html`: self-contained 3D brain-to-LLM replay for all 10 held-out subjects, with a guided "How it works" tour (arrow keys step through it)
+- `docs/fractal-platonic-tuner.html`: self-contained 3D brain-to-LLM replay for all 10 held-out subjects, with a guided "How it works" tour (arrow keys step through it)
 - `pipeline/eegmat_bridge.py`: ridge regression bridge (trained on 26 subjects, tested on 10) and scrambled control
 - `pipeline/eval_eeg.py`: 700-reply evaluation harness across rest, arithmetic and scrambled controls
 - `results/`: every generated reply and the summary plots
